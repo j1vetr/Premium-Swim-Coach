@@ -476,7 +476,7 @@ export default function Home() {
                   className="text-base font-medium md:pb-1 max-w-xs"
                   style={{ color: `${D}BB` }}
                 >
-                  Her yaştan, her seviyeden — size özel bir program.
+                  Her yaştan, her seviyeden. Size özel bir program.
                 </motion.p>
               </div>
             </div>
@@ -867,7 +867,7 @@ export default function Home() {
                 className="text-sm leading-relaxed max-w-xs lg:text-right lg:pb-1"
                 style={{ color: "rgba(255,255,255,0.5)" }}
               >
-                Kendi havuzunuzda ya da sitenizin tesisinde — İstanbul Anadolu Yakası genelinde hizmet.
+                İstanbul Anadolu Yakası genelinde, kendi havuzunuzda ya da sitenizin tesisinde hizmet veriyorum.
               </motion.p>
             </div>
 
@@ -1038,27 +1038,12 @@ export default function Home() {
 
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
 
-          {/* Eyebrow badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: EASE }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8"
-            style={{ background: `${B}18`, border: `1px solid ${B}30` }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#4dff91" }} />
-            <span className="text-[11px] font-bold tracking-[0.18em] uppercase" style={{ color: B }}>
-              Aynı Gün Dönüş Garantisi
-            </span>
-          </motion.div>
-
           {/* Headline */}
-          <RevealText className="text-[clamp(2.8rem,7vw,5.5rem)] font-black text-white tracking-tighter leading-[0.95] mb-3">
+          <RevealText className="text-[clamp(2.8rem,7vw,5.5rem)] font-black text-white tracking-tighter leading-tight mb-2">
             Hemen Ders Planı
           </RevealText>
-          <RevealText delay={0.08} className="text-[clamp(2.8rem,7vw,5.5rem)] font-black tracking-tighter leading-[0.95] mb-8"
-            style={{ background: `linear-gradient(135deg, #6db3ff 0%, ${B} 55%, #0033cc 100%)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+          <RevealText delay={0.08} className="text-[clamp(2.8rem,7vw,5.5rem)] font-black tracking-tighter leading-tight mb-8"
+            style={{ background: `linear-gradient(135deg, #6db3ff 0%, ${B} 55%, #0033cc 100%)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", paddingBottom: "0.12em" }}>
             Oluşturun.
           </RevealText>
 
@@ -1071,7 +1056,7 @@ export default function Home() {
             className="text-base mb-10 max-w-md mx-auto leading-relaxed"
             style={{ color: "rgba(255,255,255,0.55)" }}
           >
-            WhatsApp'tan bir mesaj atın — birlikte en uygun gün ve saati belirleyelim.
+            WhatsApp'tan bir mesaj atın. En uygun gün ve saati birlikte belirleyelim.
           </motion.p>
 
           {/* CTA Buttons */}
