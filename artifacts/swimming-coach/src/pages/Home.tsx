@@ -585,6 +585,7 @@ export default function Home() {
         href="https://wa.me/905360684172"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="WhatsApp ile iletişime geçin"
         className="fixed bottom-6 right-6 z-50 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:bg-[#20bd5a] transition-colors"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
