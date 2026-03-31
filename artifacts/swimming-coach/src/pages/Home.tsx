@@ -93,6 +93,56 @@ function RevealText({ children, className, style, delay = 0 }: { children: React
   );
 }
 
+/* ─────────────── YouTube lite embed ─────────────── */
+function YTEmbed({ id, delay }: { id: string; delay: number }) {
+  const [active, setActive] = useState(false);
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0 }}
+      transition={{ duration: 0.7, delay, ease: [0.25, 0.1, 0.25, 1] }}
+      className="aspect-video rounded-2xl overflow-hidden relative cursor-pointer group"
+      style={{ background: "#000" }}
+      onClick={() => setActive(true)}
+    >
+      {active ? (
+        <iframe
+          width="100%" height="100%"
+          src={`https://www.youtube.com/embed/${id}?autoplay=1&rel=0`}
+          title="Yüzme dersi videosu"
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="w-full h-full absolute inset-0"
+        />
+      ) : (
+        <>
+          <img
+            src={`https://img.youtube.com/vi/${id}/maxresdefault.jpg`}
+            alt="Video önizleme"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            loading="lazy"
+          />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 60%)" }} />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <motion.div
+              whileHover={{ scale: 1.12 }}
+              whileTap={{ scale: 0.95 }}
+              className="w-16 h-16 rounded-full flex items-center justify-center shadow-2xl"
+              style={{ background: "rgba(255,255,255,0.95)", backdropFilter: "blur(6px)" }}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M8 5.14v14l11-7-11-7z" fill="#07090F" />
+              </svg>
+            </motion.div>
+          </div>
+        </>
+      )}
+    </motion.div>
+  );
+}
+
 /* ─────────────── Main ─────────────── */
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -701,31 +751,12 @@ export default function Home() {
               </RevealText>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid md:grid-cols-2 gap-5 max-w-3xl">
               {[
-                { url: "https://www.youtube.com/embed/iRu50BNOHtk", delay: 0 },
-                { url: "https://www.youtube.com/embed/YMcGZBeVH4o", delay: 0.12 },
+                { id: "iRu50BNOHtk", delay: 0 },
+                { id: "YMcGZBeVH4o", delay: 0.12 },
               ].map((v, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.7, delay: v.delay, ease: EASE }}
-                  whileHover={{ scale: 1.01 }}
-                  className="aspect-[9/16] overflow-hidden rounded-2xl"
-                  style={{ background: "#000" }}
-                >
-                  <iframe
-                    width="100%" height="100%"
-                    src={v.url}
-                    title="Yüzme dersi videosu"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-full"
-                  />
-                </motion.div>
+                <YTEmbed key={i} id={v.id} delay={v.delay} />
               ))}
             </div>
           </div>
