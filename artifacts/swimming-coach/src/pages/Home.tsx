@@ -339,16 +339,23 @@ export default function Home() {
         <section id="hizmetler" className="py-24" style={{ background: L }}>
           <div className="max-w-7xl mx-auto px-6">
 
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-              <div>
-                <Label>Hizmetler</Label>
+            <div className="mb-14">
+              <Label>Hizmetler</Label>
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
                 <RevealText className="text-[clamp(2rem,4.5vw,3.5rem)] font-black tracking-tight leading-[1.05]" style={{ color: D }}>
                   Kim İçin<br />Uygun?
                 </RevealText>
+                <motion.p
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
+                  className="text-base font-medium md:pb-1 max-w-xs"
+                  style={{ color: D }}
+                >
+                  Her yaştan, her seviyeden —<br />size özel bir program.
+                </motion.p>
               </div>
-              <p className="text-sm leading-relaxed max-w-xs md:pb-2" style={{ color: `${D}60` }}>
-                Her yaştan, her seviyeden — size özel bir program.
-              </p>
             </div>
 
             {/* Services rows */}
@@ -425,10 +432,10 @@ export default function Home() {
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1, duration: 0.6, ease: EASE }}
                   >
-                    <div className="text-4xl font-black mb-3 leading-none" style={{ color: "rgba(255,255,255,0.07)" }}>{s.n}</div>
+                    <div className="text-5xl font-black mb-3 leading-none" style={{ color: B, opacity: 0.55 }}>{s.n}</div>
                     <div className="w-5 h-0.5 mb-3 rounded" style={{ background: B }} />
                     <h5 className="text-sm font-semibold text-white mb-1">{s.t}</h5>
-                    <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>{s.d}</p>
+                    <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>{s.d}</p>
                   </motion.div>
                 ))}
               </div>
