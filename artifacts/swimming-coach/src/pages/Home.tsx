@@ -195,33 +195,36 @@ export default function Home() {
                 transition: "opacity 0.5s ease",
               }}
             >
-              {/* Layer 1 — deepest / slowest / lightest (background swell) */}
+              {/* Layer 1 — deepest / slowest / lightest (background swell)
+                  Endpoints at x=0,100,200,300,400 all y=16 → perfect 100-unit period → seamless */}
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 24" preserveAspectRatio="none"
                 className="wave-1"
                 style={{ width: "200%", height: "100%", display: "block", position: "absolute", top: 0, left: 0 }}
               >
                 <path
-                  d="M0,16 C20,7 45,24 75,16 C105,8 125,24 150,16 C175,8 200,24 225,16 C250,8 275,24 300,16 C320,8 345,24 375,16 L400,16 L400,24 L0,24 Z"
+                  d="M0,16 C25,7 75,7 100,16 C125,7 175,7 200,16 C225,7 275,7 300,16 C325,7 375,7 400,16 L400,24 L0,24 Z"
                   fill="rgba(19,71,255,0.18)"
                 />
               </svg>
-              {/* Layer 2 — mid / medium speed / more opaque */}
+              {/* Layer 2 — mid speed, more pronounced crests
+                  Endpoints at x=0,100,200,300,400 all y=14 */}
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 24" preserveAspectRatio="none"
                 className="wave-2"
                 style={{ width: "200%", height: "100%", display: "block", position: "absolute", top: 0, left: 0 }}
               >
                 <path
-                  d="M0,15 C12,5 28,24 55,14 C82,5 95,24 120,14 C145,5 158,24 185,14 C212,5 225,24 250,14 C278,5 290,24 315,14 C342,5 355,24 380,14 L400,14 L400,24 L0,24 Z"
+                  d="M0,14 C20,3 80,3 100,14 C120,3 180,3 200,14 C220,3 280,3 300,14 C320,3 380,3 400,14 L400,24 L0,24 Z"
                   fill="rgba(19,71,255,0.30)"
                 />
               </svg>
-              {/* Layer 3 — front / fastest / sharpest crests */}
+              {/* Layer 3 — front / fastest / sharpest crests (Stokes-like profile)
+                  Endpoints at x=0,100,200,300,400 all y=13 */}
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 24" preserveAspectRatio="none"
                 className="wave-3"
                 style={{ width: "200%", height: "100%", display: "block", position: "absolute", top: 0, left: 0 }}
               >
                 <path
-                  d="M0,14 C8,2 22,24 45,13 C68,2 80,24 105,13 C130,2 142,24 165,12 C190,2 205,24 230,13 C255,2 265,24 290,12 C315,2 330,24 355,13 C380,2 395,24 400,14 L400,24 L0,24 Z"
+                  d="M0,13 C18,2 35,2 50,13 C65,22 82,22 100,13 C118,2 135,2 150,13 C165,22 182,22 200,13 C218,2 235,2 250,13 C265,22 282,22 300,13 C318,2 335,2 350,13 C365,22 382,22 400,13 L400,24 L0,24 Z"
                   fill="rgba(56,136,255,0.52)"
                 />
               </svg>
