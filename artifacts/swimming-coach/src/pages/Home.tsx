@@ -261,26 +261,37 @@ export default function Home() {
                 </span>
               </motion.div>
 
-              {/* 3-line stacked headline — uses animate so visible on load */}
+              {/* 3-line stacked headline */}
               <div className="mb-12 space-y-1">
                 {[
-                  { text: "Suyun", cls: "font-black text-white", style: {} },
-                  { text: "içinde", cls: "font-light italic", style: { color: "rgba(255,255,255,0.35)" } },
-                  { text: "özgüven.", cls: "font-black", style: {
-                    background: `linear-gradient(135deg, #4d8fff 0%, ${B} 55%, #0033cc 100%)`,
+                  { text: "Korkuyu", cls: "font-black text-white", style: {}, gradient: false },
+                  { text: "bırak,", cls: "font-black", style: {
+                    background: `linear-gradient(135deg, #4d8fff 0%, ${B} 50%, #6fa8ff 100%)`,
                     WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
-                    paddingBottom: "0.12em",
-                  }},
+                    paddingBottom: "0.06em",
+                  }, gradient: true },
+                  { text: "suya gir.", cls: "font-black text-white", style: { paddingBottom: "0.12em" }, gradient: false },
                 ].map((line, i) => (
-                  <div key={i} className="overflow-hidden" style={{ paddingBottom: i === 2 ? "6px" : "0" }}>
+                  <div key={i} className="overflow-hidden" style={{ paddingBottom: i === 2 ? "8px" : "0" }}>
                     <motion.div
                       initial={{ y: "115%" }}
                       animate={{ y: "0%" }}
-                      transition={{ duration: 0.85, delay: 0.1 + i * 0.12, ease: EASE }}
+                      transition={{ duration: 0.85, delay: 0.1 + i * 0.14, ease: EASE }}
                       className={`text-[clamp(3rem,8.5vw,7rem)] leading-[0.95] tracking-tighter ${line.cls}`}
                       style={line.style}
                     >
-                      {line.text}
+                      {line.gradient ? (
+                        <motion.span
+                          animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                          style={{
+                            background: `linear-gradient(90deg, #4d8fff, ${B}, #6fa8ff, ${B}, #4d8fff)`,
+                            backgroundSize: "300% 100%",
+                            WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
+                            display: "inline-block",
+                          }}
+                        >{line.text}</motion.span>
+                      ) : line.text}
                     </motion.div>
                   </div>
                 ))}
@@ -357,53 +368,85 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Services rows */}
-            <div className="flex flex-col">
+            {/* Services cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-2">
               {[
-                { n: "01", tag: "4 – 14 Yaş", title: "Çocuklar", desc: "Su korkusunu aşmak ve temel teknikleri güvenle öğrenmek isteyen çocuklar için oyun tabanlı, ilgi çekici ders planları." },
-                { n: "02", tag: "Her Seviye", title: "Yetişkinler", desc: "Sıfırdan başlamak ya da tekniğini geliştirmek isteyen yetişkinler için kendi temponuzda, rahat bir ortamda özel program." },
-                { n: "03", tag: "Teknik Odak", title: "İleri Seviye", desc: "Solunum döngüsünü ve vuruş verimini optimize etmek isteyen yüzücüler için analiz odaklı seans tasarımı." },
+                {
+                  n: "01",
+                  tag: "4 – 14 Yaş",
+                  title: "Çocuklar",
+                  emoji: "🏊",
+                  desc: "Su korkusunu aşmak ve temel teknikleri güvenle öğrenmek isteyen çocuklar için oyun tabanlı, ilgi çekici ders planları.",
+                  highlights: ["Su alışkanlığı", "Nefes tekniği", "Güvenli giriş"],
+                },
+                {
+                  n: "02",
+                  tag: "Her Seviye",
+                  title: "Yetişkinler",
+                  emoji: "🌊",
+                  desc: "Sıfırdan başlamak ya da tekniğini geliştirmek isteyen yetişkinler için kendi temponuzda, rahat bir ortamda özel program.",
+                  highlights: ["Sıfırdan başla", "Teknik geliştir", "Esnek program"],
+                },
+                {
+                  n: "03",
+                  tag: "Teknik Odak",
+                  title: "İleri Seviye",
+                  emoji: "⚡",
+                  desc: "Solunum döngüsünü ve vuruş verimini optimize etmek isteyen yüzücüler için analiz odaklı seans tasarımı.",
+                  highlights: ["Hareket analizi", "Vuruş verimi", "Hız programı"],
+                },
               ].map((s, i) => (
                 <motion.a
                   key={s.n}
                   href="https://wa.me/905360684172"
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.6, delay: i * 0.1 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0 }}
+                  transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
                   whileHover="hover"
-                  className="group py-7 border-t flex flex-col md:flex-row md:items-center gap-4 md:gap-8 relative cursor-pointer"
-                  style={{ borderColor: `${D}12` }}
+                  className="group relative flex flex-col p-7 rounded-2xl overflow-hidden cursor-pointer"
+                  style={{ background: "white", border: `1.5px solid ${D}0D` }}
                 >
+                  {/* Left accent bar */}
                   <motion.div
-                    variants={{ hover: { scaleX: 1 } }}
-                    initial={{ scaleX: 0 }}
-                    className="absolute bottom-0 left-0 right-0 h-px origin-left"
-                    style={{ background: B }}
-                    transition={{ duration: 0.4, ease: EASE }}
+                    className="absolute left-0 top-0 bottom-0 w-[3px] rounded-l-2xl origin-top"
+                    variants={{ hover: { scaleY: 1, opacity: 1 } }}
+                    initial={{ scaleY: 0.3, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: EASE }}
+                    style={{ background: `linear-gradient(to bottom, ${B}, #4d8fff)` }}
                   />
-                  <span className="text-[10px] font-bold tracking-[0.2em] w-6 flex-shrink-0" style={{ color: `${D}70` }}>{s.n}</span>
-                  <div className="flex-grow">
-                    <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-4 mb-1.5">
-                      <h3 className="text-xl font-bold tracking-tight transition-colors group-hover:opacity-70" style={{ color: D }}>{s.title}</h3>
-                      <span className="text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded" style={{ background: `${B}12`, color: B }}>{s.tag}</span>
+                  {/* Top row */}
+                  <div className="flex items-start justify-between mb-5">
+                    <div>
+                      <span className="text-[10px] font-bold tracking-[0.2em] uppercase mb-1.5 block" style={{ color: `${D}50` }}>{s.n}</span>
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: `${B}10`, color: B }}>{s.tag}</span>
                     </div>
-                    <p className="text-sm leading-relaxed max-w-xl" style={{ color: `${D}99` }}>{s.desc}</p>
+                    <div className="text-2xl select-none">{s.emoji}</div>
                   </div>
-                  <motion.div
-                    variants={{ hover: { x: 6, opacity: 1 } }}
-                    initial={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="text-sm font-semibold flex items-center gap-1.5 flex-shrink-0"
-                    style={{ color: B }}
-                  >
-                    Bilgi Al →
-                  </motion.div>
+                  {/* Title */}
+                  <h3 className="text-2xl font-black tracking-tight mb-2 transition-colors" style={{ color: D }}>{s.title}</h3>
+                  {/* Desc */}
+                  <p className="text-sm leading-relaxed mb-5 flex-grow" style={{ color: `${D}99` }}>{s.desc}</p>
+                  {/* Highlights */}
+                  <div className="flex flex-wrap gap-1.5 mb-5">
+                    {s.highlights.map((h) => (
+                      <span key={h} className="text-[11px] font-medium px-2.5 py-1 rounded-lg" style={{ background: `${D}07`, color: `${D}BB` }}>{h}</span>
+                    ))}
+                  </div>
+                  {/* CTA row */}
+                  <div className="flex items-center justify-between border-t pt-4" style={{ borderColor: `${D}0D` }}>
+                    <span className="text-xs font-semibold" style={{ color: `${D}50` }}>WhatsApp ile bilgi al</span>
+                    <motion.span
+                      variants={{ hover: { x: 4 } }}
+                      transition={{ duration: 0.2 }}
+                      className="text-sm font-bold"
+                      style={{ color: B }}
+                    >→</motion.span>
+                  </div>
                 </motion.a>
               ))}
-              <div className="border-t" style={{ borderColor: `${D}12` }} />
             </div>
 
             {/* Lesson flow — dark block */}
@@ -462,11 +505,30 @@ export default function Home() {
                   <RevealText className="text-[clamp(2.2rem,4vw,3.2rem)] font-black tracking-tight leading-[1.05]" style={{ color: D }}>
                     Suyu
                   </RevealText>
-                  <RevealText delay={0.08} className="text-[clamp(2.2rem,4vw,3.2rem)] font-light italic tracking-tight leading-[1.05]" style={{ color: `${D}40` }}>
-                    hissetmek,
-                  </RevealText>
+                  <div className="overflow-hidden">
+                    <motion.div
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0 }}
+                      transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
+                      className="text-[clamp(2.2rem,4vw,3.2rem)] font-black italic tracking-tight leading-[1.05]"
+                    >
+                      <motion.span
+                        animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                        style={{
+                          background: `linear-gradient(90deg, ${B}, #6fa8ff, #38bdf8, ${B}, #4d8fff)`,
+                          backgroundSize: "300% 100%",
+                          WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
+                          display: "inline-block",
+                        }}
+                      >
+                        Hissetmek,
+                      </motion.span>
+                    </motion.div>
+                  </div>
                   <RevealText delay={0.16} className="text-[clamp(2.2rem,4vw,3.2rem)] font-black tracking-tight leading-[1.05]" style={{ color: D }}>
-                    öğrenmenin yarısı.
+                    Öğrenmenin yarısı.
                   </RevealText>
                 </div>
 
@@ -559,7 +621,7 @@ export default function Home() {
               <Label light>Uzmanlık</Label>
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
                 <RevealText className="text-[clamp(2rem,4vw,3rem)] font-black tracking-tight text-white leading-tight">
-                  Profesyonel sertifikalar
+                  Profesyonel Sertifikalar
                 </RevealText>
                 <motion.p
                   initial={{ opacity: 0, y: 10 }}
@@ -635,7 +697,7 @@ export default function Home() {
             <div className="mb-10">
               <Label light>Eğitimden</Label>
               <RevealText className="text-[clamp(2rem,4vw,3rem)] font-black tracking-tight text-white leading-tight">
-                Suda geçen zamanlar
+                Suda Geçen Zamanlar
               </RevealText>
             </div>
 
@@ -922,12 +984,23 @@ export default function Home() {
           </div>
 
           {/* Bottom bar */}
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-8 border-t" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 border-t" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
             <p className="text-xs" style={{ color: "rgba(255,255,255,0.3)" }}>
               © {new Date().getFullYear()} Atilla Kartal — Tüm hakları saklıdır.
             </p>
             <a href="https://birebiryuzmedersi.com" className="text-xs transition-opacity hover:opacity-70" style={{ color: "rgba(255,255,255,0.3)" }}>
               birebiryuzmedersi.com
+            </a>
+            <a
+              href="https://toov.com.tr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2.5 group transition-opacity hover:opacity-80"
+            >
+              <span className="text-[10px] font-semibold tracking-[0.15em] uppercase" style={{ color: "rgba(255,255,255,0.28)" }}>
+                Geliştirici
+              </span>
+              <img src="/toov-logo.png" alt="TOOV" className="h-4 w-auto opacity-40 group-hover:opacity-60 transition-opacity" />
             </a>
           </div>
         </div>
