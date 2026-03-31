@@ -475,7 +475,6 @@ export default function Home() {
                   n: "01",
                   tag: "4 – 14 Yaş",
                   title: "Çocuklar",
-                  emoji: "🏊",
                   desc: "Su korkusunu aşmak ve temel teknikleri güvenle öğrenmek isteyen çocuklar için oyun tabanlı, ilgi çekici ders planları.",
                   highlights: ["Su alışkanlığı", "Nefes tekniği", "Güvenli giriş"],
                 },
@@ -483,7 +482,6 @@ export default function Home() {
                   n: "02",
                   tag: "Her Seviye",
                   title: "Yetişkinler",
-                  emoji: "🌊",
                   desc: "Sıfırdan başlamak ya da tekniğini geliştirmek isteyen yetişkinler için kendi temponuzda, rahat bir ortamda özel program.",
                   highlights: ["Sıfırdan başla", "Teknik geliştir", "Esnek program"],
                 },
@@ -491,7 +489,6 @@ export default function Home() {
                   n: "03",
                   tag: "Teknik Odak",
                   title: "İleri Seviye",
-                  emoji: "⚡",
                   desc: "Solunum döngüsünü ve vuruş verimini optimize etmek isteyen yüzücüler için analiz odaklı seans tasarımı.",
                   highlights: ["Hareket analizi", "Vuruş verimi", "Hız programı"],
                 },
@@ -518,12 +515,11 @@ export default function Home() {
                     style={{ background: `linear-gradient(to bottom, ${B}, #4d8fff)` }}
                   />
                   {/* Top row */}
-                  <div className="flex items-start justify-between mb-5">
+                  <div className="flex items-start mb-5">
                     <div>
                       <span className="text-[10px] font-bold tracking-[0.2em] uppercase mb-1.5 block" style={{ color: `${D}50` }}>{s.n}</span>
                       <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: `${B}10`, color: B }}>{s.tag}</span>
                     </div>
-                    <div className="text-2xl select-none">{s.emoji}</div>
                   </div>
                   {/* Title */}
                   <h3 className="text-2xl font-black tracking-tight mb-2 transition-colors" style={{ color: D }}>{s.title}</h3>
@@ -744,7 +740,6 @@ export default function Home() {
                   badge: B,
                   title: "Yüzme Antrenörü Sertifikası",
                   desc: "Türkiye Yüzme Federasyonu onaylı, profesyonel antrenörlük yetkinliği.",
-                  icon: "🏊",
                 },
                 {
                   num: "02",
@@ -752,7 +747,6 @@ export default function Home() {
                   badge: "#C0C0C0",
                   title: "Cankurtaran Belgesi",
                   desc: "Su güvenliği ve kurtarma konusunda ileri düzey eğitim almış, güvenilir antrenör.",
-                  icon: "🛡️",
                 },
               ].map((c, i) => (
                 <motion.div
@@ -768,9 +762,6 @@ export default function Home() {
                   <div className="absolute top-4 right-6 text-8xl font-black leading-none select-none pointer-events-none" style={{ color: "rgba(255,255,255,0.04)" }}>{c.num}</div>
 
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style={{ background: `${c.badge}18` }}>
-                      {c.icon}
-                    </div>
                     <span className="text-[11px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full" style={{ background: `${c.badge}20`, color: c.badge }}>
                       {c.level}
                     </span>
@@ -841,10 +832,10 @@ export default function Home() {
             {/* Area cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
               {[
-                { name: "Beykoz", sub: "Konutlar & siteler", note: "Havuzlu villa ve kapalı tesisler", pin: "📍" },
-                { name: "Kavacık", sub: "Rezidans & siteler", note: "Modern kompleks ve özel tesisler", pin: "📍" },
-                { name: "Üsküdar", sub: "Site havuzları", note: "Kapalı site ve aile havuzları",  pin: "📍" },
-                { name: "Ümraniye", sub: "Tesis & siteler",  note: "Spor tesisi ve özel havuzlar",  pin: "📍" },
+                { name: "Beykoz", sub: "Konutlar & siteler", note: "Havuzlu villa ve kapalı tesisler" },
+                { name: "Kavacık", sub: "Rezidans & siteler", note: "Modern kompleks ve özel tesisler" },
+                { name: "Üsküdar", sub: "Site havuzları", note: "Kapalı site ve aile havuzları" },
+                { name: "Ümraniye", sub: "Tesis & siteler",  note: "Spor tesisi ve özel havuzlar" },
               ].map((a, i) => (
                 <motion.div
                   key={a.name}
@@ -865,20 +856,13 @@ export default function Home() {
                     style={{ boxShadow: `inset 0 0 0 1.5px ${B}`, background: `${B}08` }}
                   />
                   {/* Number */}
-                  <div className="flex items-start justify-between mb-8">
+                  <div className="mb-8">
                     <span
                       className="text-[11px] font-bold tracking-[0.22em] uppercase"
                       style={{ color: "rgba(255,255,255,0.25)" }}
                     >
                       0{i + 1}
                     </span>
-                    <motion.span
-                      variants={{ hover: { scale: 1.2, rotate: -5 } }}
-                      transition={{ duration: 0.25 }}
-                      className="text-xl select-none"
-                    >
-                      {a.pin}
-                    </motion.span>
                   </div>
                   {/* Name */}
                   <div>
