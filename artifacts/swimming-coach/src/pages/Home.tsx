@@ -69,8 +69,8 @@ function Marquee({ bg, fg }: { bg: string; fg: string }) {
 function Label({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
     <div className="flex items-center gap-3 mb-5">
-      <div className="h-px w-6" style={{ background: light ? "rgba(243,241,236,0.3)" : "rgba(7,9,15,0.2)" }} />
-      <span className="text-[10px] font-bold tracking-[0.22em] uppercase" style={{ color: light ? "rgba(243,241,236,0.45)" : "rgba(7,9,15,0.4)" }}>
+      <div className="h-px w-6" style={{ background: light ? "rgba(243,241,236,0.6)" : "rgba(7,9,15,0.4)" }} />
+      <span className="text-[10px] font-bold tracking-[0.22em] uppercase" style={{ color: light ? "rgba(243,241,236,0.75)" : "rgba(7,9,15,0.6)" }}>
         {children}
       </span>
     </div>
@@ -257,27 +257,28 @@ export default function Home() {
 
               <motion.div variants={fadeUp} custom={0} className="flex items-center gap-3 mb-10">
                 <div className="w-5 h-px" style={{ background: B }} />
-                <span className="text-[10px] font-bold tracking-[0.25em] uppercase" style={{ color: "rgba(255,255,255,0.38)" }}>
+                <span className="text-[10px] font-bold tracking-[0.25em] uppercase" style={{ color: "rgba(255,255,255,0.78)" }}>
                   İstanbul Anadolu Yakası · Özel Yüzme
                 </span>
               </motion.div>
 
               {/* 3-line stacked headline — uses animate so visible on load */}
-              <div className="mb-10 space-y-1">
+              <div className="mb-12 space-y-1">
                 {[
                   { text: "Suyun", cls: "font-black text-white", style: {} },
-                  { text: "içinde", cls: "font-light italic", style: { color: "rgba(255,255,255,0.28)" } },
+                  { text: "içinde", cls: "font-light italic", style: { color: "rgba(255,255,255,0.35)" } },
                   { text: "özgüven.", cls: "font-black", style: {
                     background: `linear-gradient(135deg, #4d8fff 0%, ${B} 55%, #0033cc 100%)`,
                     WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
+                    paddingBottom: "0.12em",
                   }},
                 ].map((line, i) => (
-                  <div key={i} className="overflow-hidden">
+                  <div key={i} className="overflow-hidden" style={{ paddingBottom: i === 2 ? "6px" : "0" }}>
                     <motion.div
-                      initial={{ y: "110%" }}
+                      initial={{ y: "115%" }}
                       animate={{ y: "0%" }}
                       transition={{ duration: 0.85, delay: 0.1 + i * 0.12, ease: EASE }}
-                      className={`text-[clamp(3rem,8.5vw,7rem)] leading-[0.92] tracking-tighter ${line.cls}`}
+                      className={`text-[clamp(3rem,8.5vw,7rem)] leading-[0.95] tracking-tighter ${line.cls}`}
                       style={line.style}
                     >
                       {line.text}
@@ -286,11 +287,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <motion.p variants={fadeUp} custom={0.42} className="text-[14.5px] leading-relaxed max-w-xs mb-12 font-light" style={{ color: "rgba(255,255,255,0.38)" }}>
-                Kendi havuzunuzun konforunda, kalabalıktan uzak — tamamen size özel profesyonel yüzme eğitimi.
-              </motion.p>
-
-              <motion.div variants={fadeUp} custom={0.52} className="flex flex-col sm:flex-row gap-3">
+              <motion.div variants={fadeUp} custom={0.42} className="flex flex-col sm:flex-row gap-3">
                 <motion.a
                   href="https://wa.me/905360684172"
                   target="_blank"
@@ -306,8 +303,8 @@ export default function Home() {
                   href="#hakkimda"
                   whileHover={{ scale: 1.04, y: -2 }}
                   whileTap={{ scale: 0.96 }}
-                  className="flex items-center justify-center gap-2 font-medium text-sm px-8 py-4 rounded-full transition-all"
-                  style={{ border: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.6)" }}
+                  className="flex items-center justify-center gap-2 font-semibold text-sm px-8 py-4 rounded-full transition-all"
+                  style={{ border: "1px solid rgba(255,255,255,0.4)", color: "rgba(255,255,255,0.92)" }}
                 >
                   Hakkımda
                 </motion.a>
@@ -381,13 +378,13 @@ export default function Home() {
                     style={{ background: B }}
                     transition={{ duration: 0.4, ease: EASE }}
                   />
-                  <span className="text-[10px] font-bold tracking-[0.2em] w-6 flex-shrink-0" style={{ color: `${D}30` }}>{s.n}</span>
+                  <span className="text-[10px] font-bold tracking-[0.2em] w-6 flex-shrink-0" style={{ color: `${D}70` }}>{s.n}</span>
                   <div className="flex-grow">
                     <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-4 mb-1.5">
                       <h3 className="text-xl font-bold tracking-tight transition-colors group-hover:opacity-70" style={{ color: D }}>{s.title}</h3>
                       <span className="text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded" style={{ background: `${B}12`, color: B }}>{s.tag}</span>
                     </div>
-                    <p className="text-sm leading-relaxed max-w-xl" style={{ color: `${D}50` }}>{s.desc}</p>
+                    <p className="text-sm leading-relaxed max-w-xl" style={{ color: `${D}99` }}>{s.desc}</p>
                   </div>
                   <motion.div
                     variants={{ hover: { x: 6, opacity: 1 } }}
@@ -473,7 +470,7 @@ export default function Home() {
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ delay: 0.3, duration: 0.7, ease: EASE }}
                   className="text-sm leading-relaxed mb-4 max-w-sm"
-                  style={{ color: `${D}55` }}
+                  style={{ color: `${D}AA` }}
                 >
                   Ben Atilla Kartal. Yüzme benim için bir spor değil, suyla kurulan bir güven bağıdır.
                   Birebir eğitimde tüm dikkatim yalnızca size ya da çocuğunuzun üzerindedir.
@@ -484,7 +481,7 @@ export default function Home() {
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ delay: 0.38, duration: 0.7, ease: EASE }}
                   className="text-sm leading-relaxed mb-8 max-w-sm"
-                  style={{ color: `${D}55` }}
+                  style={{ color: `${D}AA` }}
                 >
                   Toplu derslerin aksine, öğrenme süreciniz çok daha hızlı, güvenli ve keyifli ilerler.
                   Kendi hızınıza göre şekillenen bir program sunuyorum.
@@ -674,7 +671,7 @@ export default function Home() {
                   style={{ background: L }}
                   whileHover={{ background: D } as any}
                 >
-                  <span className="text-xs font-bold tracking-widest" style={{ color: `${D}25` }}>0{i + 1}</span>
+                  <span className="text-xs font-bold tracking-widest" style={{ color: `${D}60` }}>0{i + 1}</span>
                   <span className="text-lg font-bold tracking-tight transition-colors" style={{ color: D }}>
                     {a}
                   </span>
