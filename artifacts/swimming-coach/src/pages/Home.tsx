@@ -183,14 +183,14 @@ export default function Home() {
             <img
               src={isScrolled || mobileOpen ? "/logo-light.png" : "/logo-dark.png"}
               alt="Atilla Kartal — Yüzme Antrenörü"
-              className="h-16 md:h-20 w-auto transition-all duration-500"
+              className="h-20 md:h-24 w-auto transition-all duration-500"
             />
             {/* Sea wave effect below logo — 3 filled layers */}
             <div
               className="absolute left-0 right-0 overflow-hidden pointer-events-none select-none"
               style={{
-                bottom: -6,
-                height: 24,
+                bottom: -4,
+                height: 14,
                 opacity: isScrolled || mobileOpen ? 0 : 1,
                 transition: "opacity 0.5s ease",
               }}
