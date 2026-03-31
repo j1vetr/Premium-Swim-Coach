@@ -358,13 +358,13 @@ export default function Home() {
               {/* 3-line stacked headline */}
               <div className="mb-12 space-y-1">
                 {[
-                  { text: "Korkuyu", cls: "font-black text-white", style: {}, gradient: false },
-                  { text: "bırak,", cls: "font-black", style: {
+                  { text: "Tek öğretmen,", cls: "font-black text-white", style: {}, gradient: false },
+                  { text: "tam dikkat,", cls: "font-black", style: {
                     background: `linear-gradient(135deg, #4d8fff 0%, ${B} 50%, #6fa8ff 100%)`,
                     WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
                     paddingBottom: "0.06em",
                   }, gradient: true },
-                  { text: "suya gir.", cls: "font-black text-white", style: { paddingBottom: "0.12em" }, gradient: false },
+                  { text: "hızlı ilerleme.", cls: "font-black text-white", style: { paddingBottom: "0.12em" }, gradient: false },
                 ].map((line, i) => (
                   <div key={i} className="overflow-hidden" style={{ paddingBottom: i === 2 ? "8px" : "0" }}>
                     <motion.div
@@ -500,11 +500,11 @@ export default function Home() {
                   className="group relative flex flex-col p-7 rounded-2xl overflow-hidden cursor-pointer"
                   style={{ background: "white", border: `1.5px solid ${D}0D` }}
                 >
-                  {/* Left accent bar */}
+                  {/* Left accent bar — always visible on cards 1 & 3, hover-only on card 2 */}
                   <motion.div
                     className="absolute left-0 top-0 bottom-0 w-[3px] rounded-l-2xl origin-top"
-                    variants={{ hover: { scaleY: 1, opacity: 1 } }}
-                    initial={{ scaleY: 0.3, opacity: 0 }}
+                    variants={i === 1 ? { hover: { scaleY: 1, opacity: 1 } } : undefined}
+                    initial={{ scaleY: i === 1 ? 0.3 : 1, opacity: i === 1 ? 0 : 1 }}
                     transition={{ duration: 0.35, ease: EASE }}
                     style={{ background: `linear-gradient(to bottom, ${B}, #4d8fff)` }}
                   />
@@ -539,37 +539,59 @@ export default function Home() {
               ))}
             </div>
 
-            {/* Lesson flow — dark block */}
+            {/* Lesson flow — premium timeline */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, ease: EASE }}
-              className="mt-16 rounded-3xl p-10 md:p-12 relative overflow-hidden"
-              style={{ background: D }}
+              className="mt-16 rounded-3xl relative overflow-hidden"
+              style={{ background: D, border: "1px solid rgba(255,255,255,0.06)" }}
             >
-              <Label light>Ders akışı</Label>
-              <h3 className="text-xl font-bold mb-8 text-white">Bir seans nasıl işler?</h3>
-              <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
-                {[
-                  { n: "01", t: "Değerlendirme", d: "Seviye ve hedef belirleme" },
-                  { n: "02", t: "Isınma", d: "Su alışkanlığı ve güvenli giriş" },
-                  { n: "03", t: "Teknik Çalışması", d: "Hedefe özel egzersizler" },
-                  { n: "04", t: "Geri Bildirim", d: "İlerleme ve sonraki plan" },
-                ].map((s, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.6, ease: EASE }}
-                  >
-                    <div className="text-5xl font-black mb-3 leading-none" style={{ color: B, opacity: 0.55 }}>{s.n}</div>
-                    <div className="w-5 h-0.5 mb-3 rounded" style={{ background: B }} />
-                    <h5 className="text-sm font-semibold text-white mb-1">{s.t}</h5>
-                    <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>{s.d}</p>
-                  </motion.div>
-                ))}
+              {/* Top gradient accent */}
+              <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: `linear-gradient(to right, ${B}, #4d8fff, transparent)` }} />
+
+              <div className="p-10 md:p-12">
+                <div className="flex items-center justify-between mb-10">
+                  <div>
+                    <Label light>Ders akışı</Label>
+                    <h3 className="text-2xl font-black text-white">Bir seans nasıl işler?</h3>
+                  </div>
+                  <span className="hidden md:block text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full" style={{ background: `${B}20`, color: B }}>
+                    45 – 60 dk
+                  </span>
+                </div>
+
+                <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 relative">
+                  {/* Connecting line (desktop only) */}
+                  <div className="absolute top-5 left-[13%] right-[13%] h-px hidden md:block" style={{ background: `linear-gradient(to right, ${B}50, ${B}50)` }} />
+
+                  {[
+                    { n: "01", t: "Değerlendirme", d: "Seviye ve hedef belirleme." },
+                    { n: "02", t: "Isınma", d: "Su alışkanlığı ve güvenli giriş." },
+                    { n: "03", t: "Teknik çalışması", d: "Hedefe özel egzersizler." },
+                    { n: "04", t: "Geri bildirim", d: "İlerleme ve sonraki plan." },
+                  ].map((s, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.12, duration: 0.6, ease: EASE }}
+                      className="flex flex-col items-center text-center md:px-4 relative z-10"
+                    >
+                      {/* Circle */}
+                      <div
+                        className="w-10 h-10 rounded-full flex items-center justify-center mb-5 flex-shrink-0"
+                        style={{ background: `${B}18`, border: `1.5px solid ${B}70` }}
+                      >
+                        <span className="text-[11px] font-black" style={{ color: B }}>{s.n}</span>
+                      </div>
+                      <h5 className="text-sm font-bold text-white mb-1.5">{s.t}</h5>
+                      <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.48)" }}>{s.d}</p>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </motion.div>
           </div>
@@ -830,7 +852,7 @@ export default function Home() {
               </motion.p>
             </div>
 
-            {/* Area cards */}
+            {/* Area cards — premium */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
               {[
                 { name: "Beykoz", sub: "Konutlar & siteler", note: "Havuzlu villa ve kapalı tesisler" },
@@ -844,41 +866,38 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0 }}
                   transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
-                  whileHover="hover"
-                  className="group relative flex flex-col justify-between p-7 rounded-2xl overflow-hidden cursor-default"
-                  style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}
+                  className="relative flex flex-col rounded-2xl overflow-hidden"
+                  style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
                 >
-                  {/* Blue glow on hover */}
-                  <motion.div
-                    className="absolute inset-0 rounded-2xl pointer-events-none"
-                    variants={{ hover: { opacity: 1 } }}
-                    initial={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    style={{ boxShadow: `inset 0 0 0 1.5px ${B}`, background: `${B}08` }}
-                  />
-                  {/* Number */}
-                  <div className="mb-8">
-                    <span
-                      className="text-[11px] font-bold tracking-[0.22em] uppercase"
-                      style={{ color: "rgba(255,255,255,0.25)" }}
-                    >
-                      0{i + 1}
-                    </span>
+                  {/* Always-visible top gradient stripe */}
+                  <div className="absolute top-0 left-0 right-0 h-[3px]"
+                    style={{ background: `linear-gradient(90deg, ${B}, #4d8fff90, transparent)` }} />
+
+                  <div className="p-6 pt-7 flex flex-col h-full gap-3">
+                    {/* Header row */}
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-black tracking-[0.25em] px-2.5 py-1 rounded-full"
+                        style={{ background: `${B}22`, color: B }}>
+                        0{i + 1}
+                      </span>
+                      <span className="text-[10px] font-semibold tracking-wide uppercase"
+                        style={{ color: "rgba(255,255,255,0.22)" }}>
+                        Aktif bölge
+                      </span>
+                    </div>
+
+                    {/* City name */}
+                    <div>
+                      <h3 className="text-3xl font-black tracking-tight text-white leading-none mb-1">{a.name}</h3>
+                      <p className="text-[11px] font-bold" style={{ color: B }}>{a.sub}</p>
+                    </div>
+
+                    {/* Note */}
+                    <p className="text-xs leading-relaxed mt-auto pt-2"
+                      style={{ color: "rgba(255,255,255,0.35)", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                      {a.note}
+                    </p>
                   </div>
-                  {/* Name */}
-                  <div>
-                    <h3 className="text-2xl font-black tracking-tight text-white mb-1">{a.name}</h3>
-                    <p className="text-xs font-semibold mb-3" style={{ color: B }}>{a.sub}</p>
-                    <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>{a.note}</p>
-                  </div>
-                  {/* Bottom line accent */}
-                  <motion.div
-                    className="absolute bottom-0 left-0 right-0 h-[2px] origin-left"
-                    variants={{ hover: { scaleX: 1, opacity: 1 } }}
-                    initial={{ scaleX: 0, opacity: 0 }}
-                    transition={{ duration: 0.4, ease: EASE }}
-                    style={{ background: `linear-gradient(to right, ${B}, #4d8fff)` }}
-                  />
                 </motion.div>
               ))}
             </div>
