@@ -308,3 +308,15 @@
   .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
   .border.active-elevate-2:not(.no-active-interaction-elevate)::after { inset: -1px; }
 }
+
+/* ── Logo wave animation ── */
+@keyframes waveScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes waveScrollSlow {
+  0%   { transform: translateX(-25%); }
+  100% { transform: translateX(-75%); }
+}
+.wave-fast  { animation: waveScroll     2.4s linear infinite; }
+.wave-slow  { animation: waveScrollSlow 3.8s linear infinite; }

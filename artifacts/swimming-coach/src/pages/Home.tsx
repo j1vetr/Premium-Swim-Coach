@@ -179,12 +179,62 @@ export default function Home() {
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4"
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <a href="#" className="flex items-center">
+          <a href="#" className="flex flex-col items-start relative">
             <img
               src={isScrolled || mobileOpen ? "/logo-light.png" : "/logo-dark.png"}
               alt="Atilla Kartal — Yüzme Antrenörü"
-              className="h-14 w-auto transition-all duration-500"
+              className="h-16 md:h-20 w-auto transition-all duration-500"
             />
+            {/* Sea wave effect below logo */}
+            <div
+              className="absolute left-0 right-0 overflow-hidden pointer-events-none select-none"
+              style={{ bottom: -7, height: 10 }}
+            >
+              {/* Two SVG wave paths at 200% width, animated with CSS */}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 400 10"
+                preserveAspectRatio="none"
+                className="wave-fast"
+                style={{ width: "200%", height: "100%", display: "block" }}
+              >
+                {/* Wave 1 — bold blue */}
+                <path
+                  d="M0,5 C25,0 50,10 75,5 C100,0 125,10 150,5 C175,0 200,10 225,5 C250,0 275,10 300,5 C325,0 350,10 375,5 C400,0 425,10 450,5"
+                  fill="none"
+                  stroke="#1347FF"
+                  strokeWidth="2"
+                  strokeOpacity={isScrolled || mobileOpen ? "0.35" : "0.7"}
+                  style={{ transition: "stroke-opacity 0.5s" }}
+                />
+                {/* Wave 2 — lighter, offset */}
+                <path
+                  d="M0,7 C30,2 60,12 90,7 C120,2 150,12 180,7 C210,2 240,12 270,7 C300,2 330,12 360,7 C390,2 420,12 450,7"
+                  fill="none"
+                  stroke="#38bdf8"
+                  strokeWidth="1.5"
+                  strokeOpacity={isScrolled || mobileOpen ? "0.2" : "0.45"}
+                  style={{ transition: "stroke-opacity 0.5s" }}
+                />
+              </svg>
+              {/* Second layer SVG — slow, opposite phase */}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 400 10"
+                preserveAspectRatio="none"
+                className="wave-slow"
+                style={{ width: "200%", height: "100%", display: "block", position: "absolute", top: 0, left: 0 }}
+              >
+                <path
+                  d="M0,3 C20,8 40,0 60,3 C80,8 100,0 120,3 C140,8 160,0 180,3 C200,8 220,0 240,3 C260,8 280,0 300,3 C320,8 340,0 360,3 C380,8 400,0 420,3 C440,8 460,0 480,3"
+                  fill="none"
+                  stroke="#6fa8ff"
+                  strokeWidth="1"
+                  strokeOpacity={isScrolled || mobileOpen ? "0.1" : "0.3"}
+                  style={{ transition: "stroke-opacity 0.5s" }}
+                />
+              </svg>
+            </div>
           </a>
 
           <nav className="hidden md:flex items-center gap-0.5">
