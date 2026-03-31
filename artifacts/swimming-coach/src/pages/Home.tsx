@@ -185,53 +185,44 @@ export default function Home() {
               alt="Atilla Kartal — Yüzme Antrenörü"
               className="h-16 md:h-20 w-auto transition-all duration-500"
             />
-            {/* Sea wave effect below logo */}
+            {/* Sea wave effect below logo — 3 filled layers */}
             <div
               className="absolute left-0 right-0 overflow-hidden pointer-events-none select-none"
-              style={{ bottom: -7, height: 10 }}
+              style={{
+                bottom: -6,
+                height: 24,
+                opacity: isScrolled || mobileOpen ? 0 : 1,
+                transition: "opacity 0.5s ease",
+              }}
             >
-              {/* Two SVG wave paths at 200% width, animated with CSS */}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 400 10"
-                preserveAspectRatio="none"
-                className="wave-fast"
-                style={{ width: "200%", height: "100%", display: "block" }}
-              >
-                {/* Wave 1 — bold blue */}
-                <path
-                  d="M0,5 C25,0 50,10 75,5 C100,0 125,10 150,5 C175,0 200,10 225,5 C250,0 275,10 300,5 C325,0 350,10 375,5 C400,0 425,10 450,5"
-                  fill="none"
-                  stroke="#1347FF"
-                  strokeWidth="2"
-                  strokeOpacity={isScrolled || mobileOpen ? "0.35" : "0.7"}
-                  style={{ transition: "stroke-opacity 0.5s" }}
-                />
-                {/* Wave 2 — lighter, offset */}
-                <path
-                  d="M0,7 C30,2 60,12 90,7 C120,2 150,12 180,7 C210,2 240,12 270,7 C300,2 330,12 360,7 C390,2 420,12 450,7"
-                  fill="none"
-                  stroke="#38bdf8"
-                  strokeWidth="1.5"
-                  strokeOpacity={isScrolled || mobileOpen ? "0.2" : "0.45"}
-                  style={{ transition: "stroke-opacity 0.5s" }}
-                />
-              </svg>
-              {/* Second layer SVG — slow, opposite phase */}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 400 10"
-                preserveAspectRatio="none"
-                className="wave-slow"
+              {/* Layer 1 — deepest / slowest / lightest (background swell) */}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 24" preserveAspectRatio="none"
+                className="wave-1"
                 style={{ width: "200%", height: "100%", display: "block", position: "absolute", top: 0, left: 0 }}
               >
                 <path
-                  d="M0,3 C20,8 40,0 60,3 C80,8 100,0 120,3 C140,8 160,0 180,3 C200,8 220,0 240,3 C260,8 280,0 300,3 C320,8 340,0 360,3 C380,8 400,0 420,3 C440,8 460,0 480,3"
-                  fill="none"
-                  stroke="#6fa8ff"
-                  strokeWidth="1"
-                  strokeOpacity={isScrolled || mobileOpen ? "0.1" : "0.3"}
-                  style={{ transition: "stroke-opacity 0.5s" }}
+                  d="M0,16 C20,7 45,24 75,16 C105,8 125,24 150,16 C175,8 200,24 225,16 C250,8 275,24 300,16 C320,8 345,24 375,16 L400,16 L400,24 L0,24 Z"
+                  fill="rgba(19,71,255,0.18)"
+                />
+              </svg>
+              {/* Layer 2 — mid / medium speed / more opaque */}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 24" preserveAspectRatio="none"
+                className="wave-2"
+                style={{ width: "200%", height: "100%", display: "block", position: "absolute", top: 0, left: 0 }}
+              >
+                <path
+                  d="M0,15 C12,5 28,24 55,14 C82,5 95,24 120,14 C145,5 158,24 185,14 C212,5 225,24 250,14 C278,5 290,24 315,14 C342,5 355,24 380,14 L400,14 L400,24 L0,24 Z"
+                  fill="rgba(19,71,255,0.30)"
+                />
+              </svg>
+              {/* Layer 3 — front / fastest / sharpest crests */}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 24" preserveAspectRatio="none"
+                className="wave-3"
+                style={{ width: "200%", height: "100%", display: "block", position: "absolute", top: 0, left: 0 }}
+              >
+                <path
+                  d="M0,14 C8,2 22,24 45,13 C68,2 80,24 105,13 C130,2 142,24 165,12 C190,2 205,24 230,13 C255,2 265,24 290,12 C315,2 330,24 355,13 C380,2 395,24 400,14 L400,24 L0,24 Z"
+                  fill="rgba(56,136,255,0.52)"
                 />
               </svg>
             </div>
