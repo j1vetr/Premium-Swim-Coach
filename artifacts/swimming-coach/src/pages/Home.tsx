@@ -162,6 +162,7 @@ export default function Home() {
     { name: "Sertifikalar", href: "#sertifikalar" },
     { name: "Videolar", href: "#videolar" },
     { name: "Bölgeler", href: "#bolge" },
+    { name: "İletişim", href: "#iletisim" },
   ];
 
   return (
@@ -244,21 +245,39 @@ export default function Home() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
-            <a href="tel:+905360684172" className="flex items-center gap-1.5 text-[12.5px] font-medium transition-colors" style={{ color: isScrolled ? "rgba(7,9,15,0.5)" : "rgba(255,255,255,0.5)" }}>
-              <FaPhone size={11} />
+          <div className="hidden md:flex items-center gap-3">
+            {/* Phone pill */}
+            <a
+              href="tel:+905360684172"
+              className="flex items-center gap-2 text-[12px] font-semibold px-3.5 py-2 rounded-full transition-all"
+              style={{
+                color: isScrolled ? `${D}CC` : "rgba(255,255,255,0.92)",
+                background: isScrolled ? `${D}0A` : "rgba(255,255,255,0.10)",
+                border: isScrolled ? `1px solid ${D}18` : "1px solid rgba(255,255,255,0.18)",
+              }}
+            >
+              <FaPhone size={10} />
               <span>0 536 068 41 72</span>
             </a>
+
+            {/* Ders Al — gradient glow button */}
             <motion.a
               href="https://wa.me/905360684172"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="flex items-center gap-1.5 text-[12.5px] font-semibold px-4 py-2 rounded-full transition-all text-white"
-              style={{ background: B }}
+              whileHover={{ scale: 1.05, y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              className="relative flex items-center gap-2 text-[13px] font-bold px-5 py-2 rounded-full text-white overflow-hidden"
+              style={{
+                background: `linear-gradient(135deg, #2563ff 0%, ${B} 50%, #5b8cff 100%)`,
+                boxShadow: `0 0 0 1px ${B}60, 0 4px 20px ${B}50`,
+              }}
             >
-              <FaWhatsapp size={12} /> Ders Al
+              {/* inner glow shimmer */}
+              <span className="absolute inset-0 rounded-full opacity-0 hover:opacity-100 transition-opacity"
+                style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%)" }} />
+              <FaWhatsapp size={13} />
+              <span>Ders Al</span>
             </motion.a>
           </div>
 
@@ -1004,7 +1023,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════
           PRE-FOOTER CTA SECTION — Premium
       ══════════════════════════════════════════ */}
-      <section className="relative overflow-hidden py-24" style={{ background: "#07090F" }}>
+      <section id="iletisim" className="relative overflow-hidden py-24" style={{ background: "#07090F" }}>
         {/* Ambient glow blobs */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden>
           <div className="absolute top-[-80px] left-[10%] w-[520px] h-[520px] rounded-full opacity-[0.13]"
