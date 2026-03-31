@@ -132,9 +132,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           <a href="#" className="flex items-center">
             <img
-              src={isScrolled || mobileOpen ? "/logo-dark.png" : "/logo-light.png"}
+              src={isScrolled || mobileOpen ? "/logo-light.png" : "/logo-dark.png"}
               alt="Atilla Kartal — Yüzme Antrenörü"
-              className="h-11 w-auto transition-all duration-500"
+              className="h-14 w-auto transition-all duration-500"
             />
           </a>
 
@@ -780,7 +780,7 @@ export default function Home() {
             {/* Brand */}
             <div>
               <div className="mb-5">
-                <img src="/logo-light.png" alt="Atilla Kartal" className="h-12 w-auto" />
+                <img src="/logo-dark.png" alt="Atilla Kartal" className="h-14 w-auto" />
               </div>
               <p className="text-xs leading-relaxed max-w-[220px] mb-5" style={{ color: "rgba(255,255,255,0.3)" }}>
                 Birebir yüzme eğitimi. İstanbul Anadolu Yakası.
