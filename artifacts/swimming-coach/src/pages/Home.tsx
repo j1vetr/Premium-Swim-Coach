@@ -763,72 +763,124 @@ export default function Home() {
         </section>
 
         {/* ══════════════════════════════════════════
-            BÖLGELER — Light, grid
+            BÖLGELER — Dark, premium
         ══════════════════════════════════════════ */}
-        <section id="bolge" className="py-16" style={{ background: L }}>
+        <section id="bolge" className="py-20" style={{ background: "#080C14" }}>
           <div className="max-w-7xl mx-auto px-6">
-            <div className="mb-10">
-              <Label>Hizmet alanı</Label>
-              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
-                <RevealText className="text-[clamp(2rem,4vw,3rem)] font-black tracking-tight leading-tight" style={{ color: D }}>
+
+            {/* Header */}
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-14 gap-4">
+              <div>
+                <Label light>Hizmet alanı</Label>
+                <RevealText className="text-[clamp(2rem,4.5vw,3.5rem)] font-black tracking-tight leading-tight text-white">
                   Nerede ders veriyorum?
                 </RevealText>
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0 }}
-                  transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
-                  className="text-sm leading-relaxed max-w-xs md:pb-1"
-                  style={{ color: `${D}BB` }}
-                >
-                  İstanbul Anadolu Yakası'nda kendi havuzunuzda veya sitenizin tesisinde.
-                </motion.p>
               </div>
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0 }}
+                transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
+                className="text-sm leading-relaxed max-w-xs lg:text-right lg:pb-1"
+                style={{ color: "rgba(255,255,255,0.5)" }}
+              >
+                Kendi havuzunuzda ya da sitenizin tesisinde — İstanbul Anadolu Yakası genelinde hizmet.
+              </motion.p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-px mb-12" style={{ background: `${D}10` }}>
-              {["Beykoz", "Kavacık", "Üsküdar", "Ümraniye"].map((a, i) => (
+            {/* Area cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+              {[
+                { name: "Beykoz", sub: "Konutlar & siteler", note: "Havuzlu villa ve kapalı tesisler", pin: "📍" },
+                { name: "Kavacık", sub: "Rezidans & siteler", note: "Modern kompleks ve özel tesisler", pin: "📍" },
+                { name: "Üsküdar", sub: "Site havuzları", note: "Kapalı site ve aile havuzları",  pin: "📍" },
+                { name: "Ümraniye", sub: "Tesis & siteler",  note: "Spor tesisi ve özel havuzlar",  pin: "📍" },
+              ].map((a, i) => (
                 <motion.div
-                  key={a}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.07, duration: 0.5 }}
-                  className="py-10 px-8 flex flex-col gap-3 group hover:z-10 relative transition-all duration-300"
-                  style={{ background: L }}
-                  whileHover={{ background: D } as any}
+                  key={a.name}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0 }}
+                  transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
+                  whileHover="hover"
+                  className="group relative flex flex-col justify-between p-7 rounded-2xl overflow-hidden cursor-default"
+                  style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}
                 >
-                  <span className="text-xs font-bold tracking-widest" style={{ color: `${D}60` }}>0{i + 1}</span>
-                  <span className="text-lg font-bold tracking-tight transition-colors" style={{ color: D }}>
-                    {a}
-                  </span>
+                  {/* Blue glow on hover */}
+                  <motion.div
+                    className="absolute inset-0 rounded-2xl pointer-events-none"
+                    variants={{ hover: { opacity: 1 } }}
+                    initial={{ opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    style={{ boxShadow: `inset 0 0 0 1.5px ${B}`, background: `${B}08` }}
+                  />
+                  {/* Number */}
+                  <div className="flex items-start justify-between mb-8">
+                    <span
+                      className="text-[11px] font-bold tracking-[0.22em] uppercase"
+                      style={{ color: "rgba(255,255,255,0.25)" }}
+                    >
+                      0{i + 1}
+                    </span>
+                    <motion.span
+                      variants={{ hover: { scale: 1.2, rotate: -5 } }}
+                      transition={{ duration: 0.25 }}
+                      className="text-xl select-none"
+                    >
+                      {a.pin}
+                    </motion.span>
+                  </div>
+                  {/* Name */}
+                  <div>
+                    <h3 className="text-2xl font-black tracking-tight text-white mb-1">{a.name}</h3>
+                    <p className="text-xs font-semibold mb-3" style={{ color: B }}>{a.sub}</p>
+                    <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>{a.note}</p>
+                  </div>
+                  {/* Bottom line accent */}
+                  <motion.div
+                    className="absolute bottom-0 left-0 right-0 h-[2px] origin-left"
+                    variants={{ hover: { scaleX: 1, opacity: 1 } }}
+                    initial={{ scaleX: 0, opacity: 0 }}
+                    transition={{ duration: 0.4, ease: EASE }}
+                    style={{ background: `linear-gradient(to right, ${B}, #4d8fff)` }}
+                  />
                 </motion.div>
               ))}
             </div>
 
-            {/* Big CTA block */}
+            {/* Bottom CTA strip */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.75, ease: EASE }}
-              className="rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6"
-              style={{ background: D }}
+              viewport={{ once: true, amount: 0 }}
+              transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
+              className="flex flex-col sm:flex-row items-center justify-between gap-5 rounded-2xl px-8 py-6"
+              style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}
             >
-              <div>
-                <p className="text-white font-bold text-lg mb-1">Bölgeniz listede yok mu?</p>
-                <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>İstanbul'un başka bölgelerinde de talepte bulunabilirsiniz.</p>
+              <div className="flex items-center gap-4">
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{ background: `${B}18` }}
+                >
+                  <FaWhatsapp size={18} style={{ color: B }} />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-white">Bölgeniz listede yok mu?</p>
+                  <p className="text-xs" style={{ color: "rgba(255,255,255,0.45)" }}>
+                    İstanbul'un diğer bölgelerinde de ders talebinde bulunabilirsiniz.
+                  </p>
+                </div>
               </div>
               <motion.a
                 href="https://wa.me/905360684172"
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.04 }}
+                whileHover={{ scale: 1.04, y: -1 }}
                 whileTap={{ scale: 0.97 }}
-                className="flex-shrink-0 flex items-center gap-2 font-semibold text-sm px-6 py-3.5 rounded-full text-white"
+                className="flex-shrink-0 flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-full text-white"
                 style={{ background: B }}
               >
-                <FaWhatsapp size={14} /> Hemen Sorun
+                <FaWhatsapp size={13} /> WhatsApp'tan sor
               </motion.a>
             </motion.div>
           </div>
