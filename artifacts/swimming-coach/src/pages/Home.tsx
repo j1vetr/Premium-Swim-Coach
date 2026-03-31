@@ -1002,37 +1002,116 @@ export default function Home() {
       </main>
 
       {/* ══════════════════════════════════════════
+          PRE-FOOTER CTA SECTION — Premium
+      ══════════════════════════════════════════ */}
+      <section className="relative overflow-hidden py-24" style={{ background: "#07090F" }}>
+        {/* Ambient glow blobs */}
+        <div className="absolute inset-0 pointer-events-none" aria-hidden>
+          <div className="absolute top-[-80px] left-[10%] w-[520px] h-[520px] rounded-full opacity-[0.13]"
+            style={{ background: `radial-gradient(circle, ${B}, transparent 70%)`, filter: "blur(60px)" }} />
+          <div className="absolute bottom-[-60px] right-[8%] w-[380px] h-[380px] rounded-full opacity-[0.09]"
+            style={{ background: `radial-gradient(circle, #4d8fff, transparent 70%)`, filter: "blur(50px)" }} />
+        </div>
+
+        {/* Subtle grid overlay */}
+        <div className="absolute inset-0 pointer-events-none opacity-[0.025]"
+          style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
+
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+
+          {/* Eyebrow badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8"
+            style={{ background: `${B}18`, border: `1px solid ${B}30` }}
+          >
+            <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#4dff91" }} />
+            <span className="text-[11px] font-bold tracking-[0.18em] uppercase" style={{ color: B }}>
+              Aynı Gün Dönüş Garantisi
+            </span>
+          </motion.div>
+
+          {/* Headline */}
+          <RevealText className="text-[clamp(2.8rem,7vw,5.5rem)] font-black text-white tracking-tighter leading-[0.95] mb-3">
+            Hemen Ders Planı
+          </RevealText>
+          <RevealText delay={0.08} className="text-[clamp(2.8rem,7vw,5.5rem)] font-black tracking-tighter leading-[0.95] mb-8"
+            style={{ background: `linear-gradient(135deg, #6db3ff 0%, ${B} 55%, #0033cc 100%)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+            Oluşturun.
+          </RevealText>
+
+          {/* Sub-copy */}
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.6, ease: EASE }}
+            className="text-base mb-10 max-w-md mx-auto leading-relaxed"
+            style={{ color: "rgba(255,255,255,0.55)" }}
+          >
+            WhatsApp'tan bir mesaj atın — birlikte en uygun gün ve saati belirleyelim.
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.28, duration: 0.6, ease: EASE }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14"
+          >
+            <motion.a
+              href="https://wa.me/905360684172"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="flex items-center gap-3 font-bold text-sm px-8 py-4 rounded-2xl text-white shadow-lg"
+              style={{ background: "linear-gradient(135deg, #25D366, #1da851)", boxShadow: "0 8px 32px rgba(37,211,102,0.28)" }}
+            >
+              <FaWhatsapp size={18} /> WhatsApp'tan Yaz
+            </motion.a>
+            <motion.a
+              href="tel:+905360684172"
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="flex items-center gap-3 font-semibold text-sm px-8 py-4 rounded-2xl transition-all"
+              style={{ border: "1px solid rgba(255,255,255,0.18)", color: "rgba(255,255,255,0.8)", background: "rgba(255,255,255,0.04)" }}
+            >
+              <FaPhone size={14} /> 0 536 068 41 72
+            </motion.a>
+          </motion.div>
+
+          {/* Trust signals row */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4, duration: 0.7, ease: EASE }}
+            className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3"
+          >
+            {[
+              { icon: "✓", label: "TYF Sertifikalı Antrenör" },
+              { icon: "✓", label: "Birebir Özel Ders" },
+              { icon: "✓", label: "Esnek Saat Seçeneği" },
+              { icon: "✓", label: "Her Yaşa Uygun Program" },
+            ].map((t) => (
+              <span key={t.label} className="flex items-center gap-1.5 text-xs font-medium" style={{ color: "rgba(255,255,255,0.38)" }}>
+                <span style={{ color: "#4dff91" }}>{t.icon}</span> {t.label}
+              </span>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════
           FOOTER
       ══════════════════════════════════════════ */}
       <footer style={{ background: "#060A12" }}>
 
-        {/* Top strip — CTA bar */}
-        <div className="border-b" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
-          <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <p className="text-white font-bold text-base mb-0.5">Hemen ders planı oluşturun</p>
-              <p className="text-xs" style={{ color: "rgba(255,255,255,0.45)" }}>WhatsApp'tan yazın, aynı gün dönüş sağlanır.</p>
-            </div>
-            <div className="flex items-center gap-3 flex-shrink-0">
-              <a
-                href="tel:+905360684172"
-                className="flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-full transition-opacity hover:opacity-80"
-                style={{ border: "1px solid rgba(255,255,255,0.18)", color: "rgba(255,255,255,0.8)" }}
-              >
-                <FaPhone size={12} /> Ara
-              </a>
-              <a
-                href="https://wa.me/905360684172"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm font-bold px-5 py-2.5 rounded-full text-white"
-                style={{ background: "#25D366" }}
-              >
-                <FaWhatsapp size={14} /> WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
 
         {/* Main footer body */}
         <div className="max-w-7xl mx-auto px-6 py-12">
