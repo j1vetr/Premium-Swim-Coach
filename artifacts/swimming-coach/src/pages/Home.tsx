@@ -767,32 +767,19 @@ export default function Home() {
                   </div>
 
                   <div className="h-px w-full" style={{ background: `${c.badge}20` }} />
+
+                  {/* TYF logo — bottom-right of card */}
+                  <div className="flex justify-end">
+                    <img
+                      src="/tyf-logo.png"
+                      alt="Türkiye Yüzme Federasyonu"
+                      className="w-10 h-10 object-contain"
+                      style={{ opacity: 0.75, filter: "drop-shadow(0 0 6px rgba(255,255,255,0.1))" }}
+                    />
+                  </div>
                 </motion.div>
               ))}
             </div>
-
-            {/* TYF Logo strip */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0 }}
-              transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
-              className="mt-8 flex flex-col sm:flex-row items-center gap-5 rounded-2xl px-8 py-6"
-              style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}
-            >
-              <img
-                src="/tyf-logo.png"
-                alt="Türkiye Yüzme Federasyonu"
-                className="w-16 h-16 object-contain flex-shrink-0"
-                style={{ filter: "drop-shadow(0 0 8px rgba(255,255,255,0.08))" }}
-              />
-              <div>
-                <p className="text-sm font-bold text-white mb-0.5">Türkiye Yüzme Federasyonu</p>
-                <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.45)" }}>
-                  Tüm belgeler TYF tarafından onaylanmış olup federasyon standartlarını karşılamaktadır.
-                </p>
-              </div>
-            </motion.div>
           </div>
         </section>
 
