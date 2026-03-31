@@ -470,21 +470,21 @@ export default function Home() {
                   tag: "4 – 14 Yaş",
                   title: "Çocuklar",
                   desc: "Su korkusunu aşmak ve temel teknikleri güvenle öğrenmek isteyen çocuklar için oyun tabanlı, ilgi çekici ders planları.",
-                  highlights: ["Su alışkanlığı", "Nefes tekniği", "Güvenli giriş"],
+                  highlights: ["Su Alışkanlığı", "Nefes Tekniği", "Güvenli Giriş"],
                 },
                 {
                   n: "02",
                   tag: "Her Seviye",
                   title: "Yetişkinler",
                   desc: "Sıfırdan başlamak ya da tekniğini geliştirmek isteyen yetişkinler için kendi temponuzda, rahat bir ortamda özel program.",
-                  highlights: ["Sıfırdan başla", "Teknik geliştir", "Esnek program"],
+                  highlights: ["Sıfırdan Başla", "Teknik Geliştir", "Esnek Program"],
                 },
                 {
                   n: "03",
                   tag: "Teknik Odak",
                   title: "İleri Seviye",
                   desc: "Solunum döngüsünü ve vuruş verimini optimize etmek isteyen yüzücüler için analiz odaklı seans tasarımı.",
-                  highlights: ["Hareket analizi", "Vuruş verimi", "Hız programı"],
+                  highlights: ["Hareket Analizi", "Vuruş Verimi", "Hız Programı"],
                 },
               ].map((s, i) => (
                 <motion.a
@@ -674,7 +674,7 @@ export default function Home() {
                   transition={{ delay: 0.46, duration: 0.6, ease: EASE }}
                   className="flex flex-wrap gap-2 mb-8"
                 >
-                  {["Kişiye özel", "Esnek saat", "Kendi havuzunuz", "Anında geri bildirim"].map((t) => (
+                  {["Kişiye Özel", "Esnek Saat", "Kendi Havuzunuz", "Anında Geri Bildirim"].map((t) => (
                     <span key={t} className="text-[11px] font-semibold px-3 py-1.5 rounded-full" style={{ background: `${B}0F`, color: B }}>
                       {t}
                     </span>
@@ -759,7 +759,7 @@ export default function Home() {
                 },
                 {
                   num: "02",
-                  level: "Gümüş seviye",
+                  level: "Gümüş Seviye",
                   badge: "#C0C0C0",
                   title: "Cankurtaran Belgesi",
                   desc: "Su güvenliği ve kurtarma konusunda ileri düzey eğitim almış, güvenilir antrenör.",
@@ -855,10 +855,10 @@ export default function Home() {
             {/* Area cards — premium */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
               {[
-                { name: "Beykoz", sub: "Konutlar & siteler", note: "Havuzlu villa ve kapalı tesisler" },
-                { name: "Kavacık", sub: "Rezidans & siteler", note: "Modern kompleks ve özel tesisler" },
-                { name: "Üsküdar", sub: "Site havuzları", note: "Kapalı site ve aile havuzları" },
-                { name: "Ümraniye", sub: "Tesis & siteler",  note: "Spor tesisi ve özel havuzlar" },
+                { name: "Beykoz", sub: "Konutlar & Siteler", note: "Havuzlu villa ve kapalı tesisler" },
+                { name: "Kavacık", sub: "Rezidans & Siteler", note: "Modern kompleks ve özel tesisler" },
+                { name: "Üsküdar", sub: "Site Havuzları", note: "Kapalı site ve aile havuzları" },
+                { name: "Ümraniye", sub: "Tesis & Siteler",  note: "Spor tesisi ve özel havuzlar" },
               ].map((a, i) => (
                 <motion.div
                   key={a.name}
@@ -1084,7 +1084,7 @@ export default function Home() {
             <div>
               <p className="text-[11px] font-bold tracking-[0.18em] uppercase mb-4" style={{ color: "rgba(255,255,255,0.35)" }}>Hizmetler</p>
               <ul className="flex flex-col gap-3">
-                {["Çocuklara yüzme", "Yetişkin dersleri", "İleri teknik", "Özel program"].map((t) => (
+                {["Çocuklara Yüzme", "Yetişkin Dersleri", "İleri Teknik", "Özel Program"].map((t) => (
                   <li key={t}>
                     <a href="#hizmetler" className="text-sm font-medium transition-opacity hover:opacity-100" style={{ color: "rgba(255,255,255,0.6)" }}>{t}</a>
                   </li>
