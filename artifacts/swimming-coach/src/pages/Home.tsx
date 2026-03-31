@@ -358,13 +358,13 @@ export default function Home() {
               {/* 3-line stacked headline */}
               <div className="mb-12 space-y-1">
                 {[
-                  { text: "Tek öğretmen,", cls: "font-black text-white", style: {}, gradient: false },
-                  { text: "tam dikkat,", cls: "font-black", style: {
+                  { text: "Korkuyu", cls: "font-black text-white", style: {}, gradient: false },
+                  { text: "bırak,", cls: "font-black", style: {
                     background: `linear-gradient(135deg, #4d8fff 0%, ${B} 50%, #6fa8ff 100%)`,
                     WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
                     paddingBottom: "0.06em",
                   }, gradient: true },
-                  { text: "hızlı ilerleme.", cls: "font-black text-white", style: { paddingBottom: "0.12em" }, gradient: false },
+                  { text: "suya gir.", cls: "font-black text-white", style: { paddingBottom: "0.12em" }, gradient: false },
                 ].map((line, i) => (
                   <div key={i} className="overflow-hidden" style={{ paddingBottom: i === 2 ? "8px" : "0" }}>
                     <motion.div
@@ -447,7 +447,7 @@ export default function Home() {
               <Label>Hizmetler</Label>
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
                 <RevealText className="text-[clamp(2rem,4.5vw,3.5rem)] font-black tracking-tight leading-[1.05]" style={{ color: D }}>
-                  Kim için uygun?
+                  Kim İçin Uygun?
                 </RevealText>
                 <motion.p
                   initial={{ opacity: 0, y: 10 }}
@@ -555,7 +555,7 @@ export default function Home() {
                 <div className="flex items-center justify-between mb-10">
                   <div>
                     <Label light>Ders akışı</Label>
-                    <h3 className="text-2xl font-black text-white">Bir seans nasıl işler?</h3>
+                    <h3 className="text-2xl font-black text-white">Bir Seans Nasıl İşler?</h3>
                   </div>
                   <span className="hidden md:block text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full" style={{ background: `${B}20`, color: B }}>
                     45 – 60 dk
@@ -569,8 +569,8 @@ export default function Home() {
                   {[
                     { n: "01", t: "Değerlendirme", d: "Seviye ve hedef belirleme." },
                     { n: "02", t: "Isınma", d: "Su alışkanlığı ve güvenli giriş." },
-                    { n: "03", t: "Teknik çalışması", d: "Hedefe özel egzersizler." },
-                    { n: "04", t: "Geri bildirim", d: "İlerleme ve sonraki plan." },
+                    { n: "03", t: "Teknik Çalışması", d: "Hedefe özel egzersizler." },
+                    { n: "04", t: "Geri Bildirim", d: "İlerleme ve sonraki plan." },
                   ].map((s, i) => (
                     <motion.div
                       key={i}
@@ -837,7 +837,7 @@ export default function Home() {
               <div>
                 <Label light>Hizmet alanı</Label>
                 <RevealText className="text-[clamp(2rem,4.5vw,3.5rem)] font-black tracking-tight leading-tight text-white">
-                  Nerede ders veriyorum?
+                  Nerede Ders Veriyorum?
                 </RevealText>
               </div>
               <motion.p
@@ -882,7 +882,7 @@ export default function Home() {
                       </span>
                       <span className="text-[10px] font-semibold tracking-wide uppercase"
                         style={{ color: "rgba(255,255,255,0.22)" }}>
-                        Aktif bölge
+                        Aktif Bölge
                       </span>
                     </div>
 
@@ -1123,7 +1123,7 @@ export default function Home() {
           {/* Bottom bar */}
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 border-t" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
             <p className="text-xs" style={{ color: "rgba(255,255,255,0.3)" }}>
-              © {new Date().getFullYear()} Atilla Kartal — Tüm hakları saklıdır.
+              © {new Date().getFullYear()} Atilla Kartal — Tüm Hakları Saklıdır.
             </p>
             <a href="https://birebiryuzmedersi.com" className="text-xs transition-opacity hover:opacity-70" style={{ color: "rgba(255,255,255,0.3)" }}>
               birebiryuzmedersi.com
@@ -1137,7 +1137,7 @@ export default function Home() {
               <span className="text-[10px] font-semibold tracking-[0.15em] uppercase" style={{ color: "rgba(255,255,255,0.28)" }}>
                 Geliştirici
               </span>
-              <img src="/toov-logo.png" alt="TOOV" className="h-4 w-auto opacity-40 group-hover:opacity-60 transition-opacity" />
+              <img src="/toov-logo.png" alt="TOOV" className="h-7 w-auto opacity-40 group-hover:opacity-60 transition-opacity" />
             </a>
           </div>
         </div>
