@@ -130,13 +130,12 @@ export default function Home() {
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4"
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black text-white" style={{ background: B }}>
-              AK
-            </div>
-            <span className={`text-[13px] font-semibold tracking-tight transition-colors`} style={{ color: isScrolled || mobileOpen ? D : "rgba(255,255,255,0.9)" }}>
-              Atilla Kartal
-            </span>
+          <a href="#" className="flex items-center">
+            <img
+              src={isScrolled || mobileOpen ? "/logo-dark.png" : "/logo-light.png"}
+              alt="Atilla Kartal — Yüzme Antrenörü"
+              className="h-11 w-auto transition-all duration-500"
+            />
           </a>
 
           <nav className="hidden md:flex items-center gap-0.5">
@@ -780,9 +779,8 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between items-start gap-10 mb-12">
             {/* Brand */}
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black text-white" style={{ background: B }}>AK</div>
-                <span className="text-sm font-bold text-white">Atilla Kartal</span>
+              <div className="mb-5">
+                <img src="/logo-light.png" alt="Atilla Kartal" className="h-12 w-auto" />
               </div>
               <p className="text-xs leading-relaxed max-w-[220px] mb-5" style={{ color: "rgba(255,255,255,0.3)" }}>
                 Birebir yüzme eğitimi. İstanbul Anadolu Yakası.
