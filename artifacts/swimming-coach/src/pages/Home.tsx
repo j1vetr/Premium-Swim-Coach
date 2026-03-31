@@ -749,9 +749,17 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0 }}
                   transition={{ delay: i * 0.12, duration: 0.6, ease: EASE }}
-                  className="rounded-2xl p-8 flex flex-col gap-6 relative overflow-hidden"
+                  className="rounded-2xl p-8 flex flex-col gap-6 relative"
                   style={{ background: "#0D1420", border: "1px solid rgba(255,255,255,0.06)" }}
                 >
+                  {/* TYF logo — top-left, sitting on the border */}
+                  <img
+                    src="/tyf-logo.png"
+                    alt="Türkiye Yüzme Federasyonu"
+                    className="absolute w-11 h-11 object-contain"
+                    style={{ top: -22, left: -22, opacity: 0.9, filter: "drop-shadow(0 0 6px rgba(19,71,255,0.4))" }}
+                  />
+
                   {/* big bg number */}
                   <div className="absolute top-4 right-6 text-8xl font-black leading-none select-none pointer-events-none" style={{ color: "rgba(255,255,255,0.04)" }}>{c.num}</div>
 
@@ -767,16 +775,6 @@ export default function Home() {
                   </div>
 
                   <div className="h-px w-full" style={{ background: `${c.badge}20` }} />
-
-                  {/* TYF logo — bottom-right of card */}
-                  <div className="flex justify-end">
-                    <img
-                      src="/tyf-logo.png"
-                      alt="Türkiye Yüzme Federasyonu"
-                      className="w-10 h-10 object-contain"
-                      style={{ opacity: 0.75, filter: "drop-shadow(0 0 6px rgba(255,255,255,0.1))" }}
-                    />
-                  </div>
                 </motion.div>
               ))}
             </div>
