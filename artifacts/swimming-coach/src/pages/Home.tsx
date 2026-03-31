@@ -232,13 +232,13 @@ export default function Home() {
             </div>
           </a>
 
-          <nav className="hidden md:flex items-center gap-0.5">
+          <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((l) => (
               <a
                 key={l.name}
                 href={l.href}
-                className="nav-link px-3.5 py-2 text-[12.5px] font-medium transition-colors"
-                style={{ color: isScrolled ? "rgba(7,9,15,0.6)" : "rgba(255,255,255,0.6)" }}
+                className="nav-link px-3.5 py-2 text-sm font-semibold transition-colors"
+                style={{ color: isScrolled ? "rgba(7,9,15,0.75)" : "rgba(255,255,255,0.85)" }}
               >
                 {l.name}
               </a>
