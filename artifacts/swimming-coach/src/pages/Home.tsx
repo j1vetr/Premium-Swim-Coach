@@ -351,7 +351,7 @@ export default function Home() {
             style={{ y: heroImgY }}
             className="absolute right-0 top-0 bottom-0 w-full lg:w-[56%] pointer-events-none"
           >
-            <img src="/ati1.jpeg" alt="Atilla Kartal" className="w-full h-full object-cover object-center" />
+            <img src="/ati1.jpeg" alt="Atilla Kartal" className="w-full h-full object-cover object-center" loading="eager" fetchPriority="high" decoding="sync" />
             <div className="absolute inset-0" style={{ background: `linear-gradient(to right, ${D} 0%, ${D}88 30%, transparent 65%)` }} />
             <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${D} 0%, transparent 35%)` }} />
           </motion.div>
@@ -735,6 +735,8 @@ export default function Home() {
                   src="/ati2.jpeg"
                   alt="Atilla Kartal havuzda"
                   className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, transparent 60%, ${L}30)` }} />
               </motion.div>
@@ -798,6 +800,8 @@ export default function Home() {
                     src="/tyf-logo.png"
                     alt="Türkiye Yüzme Federasyonu"
                     className="absolute w-11 h-11 object-contain"
+                    loading="lazy"
+                    decoding="async"
                     style={{ top: -22, left: -22, opacity: 0.9, filter: "drop-shadow(0 0 6px rgba(19,71,255,0.4))" }}
                   />
 
@@ -1123,7 +1127,7 @@ export default function Home() {
 
             {/* Brand column */}
             <div className="sm:col-span-2 lg:col-span-1">
-              <img src="/logo-dark.png" alt="Atilla Kartal" className="h-12 w-auto mb-4" />
+              <img src="/logo-dark.png" alt="Atilla Kartal" className="h-12 w-auto mb-4" loading="lazy" decoding="async" />
               <p className="text-sm leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.5)" }}>
                 İstanbul Anadolu Yakası'nda kişiye özel birebir yüzme eğitimi.
               </p>
@@ -1220,7 +1224,7 @@ export default function Home() {
               <span className="text-[10px] font-semibold tracking-[0.15em] uppercase" style={{ color: "rgba(255,255,255,0.28)" }}>
                 Geliştirici
               </span>
-              <img src="/toov-logo.png" alt="TOOV" className="h-7 w-auto opacity-40 group-hover:opacity-60 transition-opacity" />
+              <img src="/toov-logo.png" alt="TOOV" className="h-7 w-auto opacity-40 group-hover:opacity-60 transition-opacity" loading="lazy" decoding="async" />
             </a>
           </div>
         </div>
