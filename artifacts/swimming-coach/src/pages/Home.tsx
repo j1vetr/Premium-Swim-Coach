@@ -78,19 +78,18 @@ function Label({ children, light = false }: { children: React.ReactNode; light?:
 }
 
 /* ── Reveal text ── */
-function RevealText({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+function RevealText({ children, className, style, delay = 0 }: { children: React.ReactNode; className?: string; style?: React.CSSProperties; delay?: number }) {
   return (
-    <div className="overflow-hidden">
-      <motion.div
-        initial={{ y: "110%" }}
-        whileInView={{ y: "0%" }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.8, delay, ease: EASE }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    </div>
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0, margin: "0px" }}
+      transition={{ duration: 0.65, delay, ease: EASE }}
+      className={className}
+      style={style}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -336,24 +335,24 @@ export default function Home() {
         {/* ══════════════════════════════════════════
             HIZMETLER — Editorial list
         ══════════════════════════════════════════ */}
-        <section id="hizmetler" className="py-24" style={{ background: L }}>
+        <section id="hizmetler" className="py-16" style={{ background: L }}>
           <div className="max-w-7xl mx-auto px-6">
 
-            <div className="mb-14">
+            <div className="mb-10">
               <Label>Hizmetler</Label>
-              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
                 <RevealText className="text-[clamp(2rem,4.5vw,3.5rem)] font-black tracking-tight leading-[1.05]" style={{ color: D }}>
-                  Kim İçin<br />Uygun?
+                  Kim için uygun?
                 </RevealText>
                 <motion.p
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
+                  viewport={{ once: true, amount: 0 }}
+                  transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
                   className="text-base font-medium md:pb-1 max-w-xs"
-                  style={{ color: D }}
+                  style={{ color: `${D}BB` }}
                 >
-                  Her yaştan, her seviyeden —<br />size özel bir program.
+                  Her yaştan, her seviyeden — size özel bir program.
                 </motion.p>
               </div>
             </div>
@@ -416,8 +415,8 @@ export default function Home() {
               className="mt-16 rounded-3xl p-10 md:p-12 relative overflow-hidden"
               style={{ background: D }}
             >
-              <Label light>Ders Akışı</Label>
-              <h3 className="text-xl font-bold mb-10 text-white">Bir Seans Nasıl İşler?</h3>
+              <Label light>Ders akışı</Label>
+              <h3 className="text-xl font-bold mb-8 text-white">Bir seans nasıl işler?</h3>
               <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
                 {[
                   { n: "01", t: "Değerlendirme", d: "Seviye ve hedef belirleme" },
@@ -453,20 +452,20 @@ export default function Home() {
         ══════════════════════════════════════════ */}
         <section id="hakkimda" className="relative overflow-hidden" style={{ background: L }}>
           <div className="max-w-7xl mx-auto">
-            <div className="grid lg:grid-cols-[1fr_1.1fr] min-h-[85vh]">
+            <div className="grid lg:grid-cols-[1fr_1.1fr] min-h-[75vh]">
 
               {/* Left text */}
-              <div className="flex flex-col justify-center px-6 py-20 lg:py-28 lg:pr-16 order-2 lg:order-1">
+              <div className="flex flex-col justify-center px-6 py-14 lg:py-20 lg:pr-16 order-2 lg:order-1">
                 <Label>Hakkımda</Label>
 
-                <div className="mb-6">
+                <div className="mb-5">
                   <RevealText className="text-[clamp(2.2rem,4vw,3.2rem)] font-black tracking-tight leading-[1.05]" style={{ color: D }}>
                     Suyu
                   </RevealText>
-                  <RevealText delay={0.1} className="text-[clamp(2.2rem,4vw,3.2rem)] font-light italic tracking-tight leading-[1.05]" style={{ color: `${D}40` }}>
+                  <RevealText delay={0.08} className="text-[clamp(2.2rem,4vw,3.2rem)] font-light italic tracking-tight leading-[1.05]" style={{ color: `${D}40` }}>
                     hissetmek,
                   </RevealText>
-                  <RevealText delay={0.2} className="text-[clamp(2.2rem,4vw,3.2rem)] font-black tracking-tight leading-[1.05]" style={{ color: D }}>
+                  <RevealText delay={0.16} className="text-[clamp(2.2rem,4vw,3.2rem)] font-black tracking-tight leading-[1.05]" style={{ color: D }}>
                     öğrenmenin yarısı.
                   </RevealText>
                 </div>
@@ -501,7 +500,7 @@ export default function Home() {
                   transition={{ delay: 0.46, duration: 0.6, ease: EASE }}
                   className="flex flex-wrap gap-2 mb-8"
                 >
-                  {["Kişiye Özel", "Esnek Saat", "Kendi Havuzunuz", "Anında Geri Bildirim"].map((t) => (
+                  {["Kişiye özel", "Esnek saat", "Kendi havuzunuz", "Anında geri bildirim"].map((t) => (
                     <span key={t} className="text-[11px] font-semibold px-3 py-1.5 rounded-full" style={{ background: `${B}0F`, color: B }}>
                       {t}
                     </span>
@@ -553,52 +552,75 @@ export default function Home() {
         {/* ══════════════════════════════════════════
             SERTİFİKALAR — Dark, typographic
         ══════════════════════════════════════════ */}
-        <section id="sertifikalar" className="py-24" style={{ background: D }}>
+        <section id="sertifikalar" className="py-16" style={{ background: D }}>
           <div className="max-w-7xl mx-auto px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
-              <div>
-                <Label light>Uzmanlık</Label>
+
+            <div className="mb-10">
+              <Label light>Uzmanlık</Label>
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
                 <RevealText className="text-[clamp(2rem,4vw,3rem)] font-black tracking-tight text-white leading-tight">
-                  Profesyonel<br />Sertifikalar
+                  Profesyonel sertifikalar
                 </RevealText>
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0 }}
+                  transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
+                  className="text-sm md:pb-1 max-w-xs"
+                  style={{ color: "rgba(255,255,255,0.55)" }}
+                >
+                  Yüzme eğitiminde güven, yetkinlikten gelir.
+                </motion.p>
               </div>
-              <p className="text-sm max-w-xs md:pb-1" style={{ color: "rgba(255,255,255,0.3)" }}>
-                Yüzme eğitiminde güven, yetkinlikten gelir.
-              </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-px" style={{ background: "rgba(255,255,255,0.06)" }}>
+            <div className="grid md:grid-cols-2 gap-4">
               {[
                 {
                   num: "01",
                   level: "2. Kademe",
+                  badge: B,
                   title: "Yüzme Antrenörü Sertifikası",
                   desc: "Türkiye Yüzme Federasyonu onaylı, profesyonel antrenörlük yetkinliği.",
+                  icon: "🏊",
                 },
                 {
                   num: "02",
-                  level: "Gümüş Seviye",
+                  level: "Gümüş seviye",
+                  badge: "#C0C0C0",
                   title: "Cankurtaran Belgesi",
                   desc: "Su güvenliği ve kurtarma konusunda ileri düzey eğitim almış, güvenilir antrenör.",
+                  icon: "🛡️",
                 },
               ].map((c, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ delay: i * 0.15, duration: 0.7, ease: EASE }}
-                  className="p-10 md:p-12 flex flex-col gap-5"
-                  style={{ background: "#0D1420" }}
+                  viewport={{ once: true, amount: 0 }}
+                  transition={{ delay: i * 0.12, duration: 0.6, ease: EASE }}
+                  className="rounded-2xl p-8 flex flex-col gap-6 relative overflow-hidden"
+                  style={{ background: "#0D1420", border: "1px solid rgba(255,255,255,0.06)" }}
                 >
-                  <div className="flex items-start justify-between">
-                    <span className="text-6xl font-black leading-none" style={{ color: "rgba(255,255,255,0.05)" }}>{c.num}</span>
-                    <span className="text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded" style={{ background: `${B}18`, color: B }}>{c.level}</span>
+                  {/* big bg number */}
+                  <div className="absolute top-4 right-6 text-8xl font-black leading-none select-none pointer-events-none" style={{ color: "rgba(255,255,255,0.04)" }}>{c.num}</div>
+
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style={{ background: `${c.badge}18` }}>
+                      {c.icon}
+                    </div>
+                    <span className="text-[11px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full" style={{ background: `${c.badge}20`, color: c.badge }}>
+                      {c.level}
+                    </span>
                   </div>
+
                   <div>
-                    <h4 className="text-lg font-bold text-white mb-2">{c.title}</h4>
-                    <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>{c.desc}</p>
+                    <h4 className="text-lg font-bold text-white mb-2 leading-snug">{c.title}</h4>
+                    <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>{c.desc}</p>
                   </div>
+
+                  <div className="h-px w-full" style={{ background: `${c.badge}20` }} />
+                  <p className="text-[11px] font-semibold tracking-wide" style={{ color: `${c.badge}99` }}>TYF onaylı belge</p>
                 </motion.div>
               ))}
             </div>
@@ -608,15 +630,13 @@ export default function Home() {
         {/* ══════════════════════════════════════════
             VİDEOLAR
         ══════════════════════════════════════════ */}
-        <section id="videolar" className="py-24" style={{ background: "#0A0F1A" }}>
+        <section id="videolar" className="py-16" style={{ background: "#0A0F1A" }}>
           <div className="max-w-7xl mx-auto px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
-              <div>
-                <Label light>Eğitimden</Label>
-                <RevealText className="text-[clamp(2rem,4vw,3rem)] font-black tracking-tight text-white leading-tight">
-                  Suda Geçen<br />Zamanlar
-                </RevealText>
-              </div>
+            <div className="mb-10">
+              <Label light>Eğitimden</Label>
+              <RevealText className="text-[clamp(2rem,4vw,3rem)] font-black tracking-tight text-white leading-tight">
+                Suda geçen zamanlar
+              </RevealText>
             </div>
 
             <div className="grid md:grid-cols-2 gap-5">
@@ -652,18 +672,25 @@ export default function Home() {
         {/* ══════════════════════════════════════════
             BÖLGELER — Light, grid
         ══════════════════════════════════════════ */}
-        <section id="bolge" className="py-24" style={{ background: L }}>
+        <section id="bolge" className="py-16" style={{ background: L }}>
           <div className="max-w-7xl mx-auto px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
-              <div>
-                <Label>Hizmet Alanı</Label>
+            <div className="mb-10">
+              <Label>Hizmet alanı</Label>
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
                 <RevealText className="text-[clamp(2rem,4vw,3rem)] font-black tracking-tight leading-tight" style={{ color: D }}>
-                  Nerede Ders<br />Veriyorum?
+                  Nerede ders veriyorum?
                 </RevealText>
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0 }}
+                  transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
+                  className="text-sm leading-relaxed max-w-xs md:pb-1"
+                  style={{ color: `${D}BB` }}
+                >
+                  İstanbul Anadolu Yakası'nda kendi havuzunuzda veya sitenizin tesisinde.
+                </motion.p>
               </div>
-              <p className="text-sm leading-relaxed max-w-xs md:pb-1" style={{ color: `${D}50` }}>
-                İstanbul Anadolu Yakası'nda kendi havuzunuzda veya sitenizin tesisinde.
-              </p>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-px mb-12" style={{ background: `${D}10` }}>
@@ -717,7 +744,7 @@ export default function Home() {
         {/* ══════════════════════════════════════════
             BIG CTA — Full dark
         ══════════════════════════════════════════ */}
-        <section className="relative py-32 overflow-hidden" style={{ background: D }}>
+        <section className="relative py-24 overflow-hidden" style={{ background: D }}>
           <div className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden">
             <div className="text-[20vw] font-black opacity-[0.025] text-white tracking-tighter whitespace-nowrap">
               DERS AL
@@ -725,10 +752,10 @@ export default function Home() {
           </div>
           <div className="max-w-7xl mx-auto px-6 relative z-10 text-center flex flex-col items-center">
             <Label light>İletişim</Label>
-            <RevealText className="text-[clamp(2.5rem,6vw,5rem)] font-black text-white tracking-tighter leading-[1.0] mb-3">
+            <RevealText className="text-[clamp(2.5rem,6vw,5rem)] font-black text-white tracking-tighter leading-[1.0] mb-2">
               Seansı
             </RevealText>
-            <RevealText delay={0.1} className="text-[clamp(2.5rem,6vw,5rem)] font-black tracking-tighter leading-[1.0] mb-8" style={{
+            <RevealText delay={0.1} className="text-[clamp(2.5rem,6vw,5rem)] font-black tracking-tighter leading-[1.0] mb-6" style={{
               background: `linear-gradient(135deg, #6db3ff 0%, ${B} 55%, #0033cc 100%)`,
               WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
             }}>
@@ -737,18 +764,18 @@ export default function Home() {
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.25, duration: 0.7, ease: EASE }}
-              className="text-sm mb-10 max-w-xs leading-relaxed"
-              style={{ color: "rgba(255,255,255,0.38)" }}
+              viewport={{ once: true, amount: 0 }}
+              transition={{ delay: 0.2, duration: 0.7, ease: EASE }}
+              className="text-sm mb-8 max-w-xs leading-relaxed"
+              style={{ color: "rgba(255,255,255,0.6)" }}
             >
               WhatsApp üzerinden hızlıca yazın, birlikte uygun gün ve saati belirleyelim.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.35, duration: 0.6, ease: EASE }}
+              viewport={{ once: true, amount: 0 }}
+              transition={{ delay: 0.3, duration: 0.6, ease: EASE }}
               className="flex flex-col sm:flex-row items-center gap-3"
             >
               <motion.a
@@ -760,12 +787,12 @@ export default function Home() {
                 className="flex items-center gap-2.5 font-bold text-sm px-8 py-4 rounded-full"
                 style={{ background: "white", color: D }}
               >
-                <FaWhatsapp size={15} style={{ color: "#25D366" }} /> WhatsApp'tan Yaz
+                <FaWhatsapp size={15} style={{ color: "#25D366" }} /> WhatsApp'tan yaz
               </motion.a>
               <a
                 href="tel:+905360684172"
                 className="flex items-center gap-2 font-medium text-sm px-8 py-4 rounded-full transition-all hover:opacity-80"
-                style={{ border: "1px solid rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.55)" }}
+                style={{ border: "1px solid rgba(255,255,255,0.25)", color: "rgba(255,255,255,0.75)" }}
               >
                 <FaPhone size={12} /> 0 536 068 41 72
               </a>
@@ -778,22 +805,51 @@ export default function Home() {
       {/* ══════════════════════════════════════════
           FOOTER
       ══════════════════════════════════════════ */}
-      <footer className="py-14 border-t" style={{ background: "#060A12", borderColor: "rgba(255,255,255,0.06)" }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-start gap-10 mb-12">
-            {/* Brand */}
+      <footer style={{ background: "#060A12" }}>
+
+        {/* Top strip — CTA bar */}
+        <div className="border-b" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
+          <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <div className="mb-5">
-                <img src="/logo-dark.png" alt="Atilla Kartal" className="h-14 w-auto" />
-              </div>
-              <p className="text-xs leading-relaxed max-w-[220px] mb-5" style={{ color: "rgba(255,255,255,0.3)" }}>
-                Birebir yüzme eğitimi. İstanbul Anadolu Yakası.
+              <p className="text-white font-bold text-base mb-0.5">Hemen ders planı oluşturun</p>
+              <p className="text-xs" style={{ color: "rgba(255,255,255,0.45)" }}>WhatsApp'tan yazın, aynı gün dönüş sağlanır.</p>
+            </div>
+            <div className="flex items-center gap-3 flex-shrink-0">
+              <a
+                href="tel:+905360684172"
+                className="flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-full transition-opacity hover:opacity-80"
+                style={{ border: "1px solid rgba(255,255,255,0.18)", color: "rgba(255,255,255,0.8)" }}
+              >
+                <FaPhone size={12} /> Ara
+              </a>
+              <a
+                href="https://wa.me/905360684172"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm font-bold px-5 py-2.5 rounded-full text-white"
+                style={{ background: "#25D366" }}
+              >
+                <FaWhatsapp size={14} /> WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Main footer body */}
+        <div className="max-w-7xl mx-auto px-6 py-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+
+            {/* Brand column */}
+            <div className="sm:col-span-2 lg:col-span-1">
+              <img src="/logo-dark.png" alt="Atilla Kartal" className="h-12 w-auto mb-4" />
+              <p className="text-sm leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.5)" }}>
+                İstanbul Anadolu Yakası'nda kişiye özel birebir yüzme eğitimi.
               </p>
-              <div className="flex gap-2.5">
+              <div className="flex gap-3">
                 {[
-                  { href: "https://www.instagram.com/yuzmeatihoca", icon: <FaInstagram size={13} />, label: "Instagram" },
-                  { href: "https://wa.me/905360684172", icon: <FaWhatsapp size={13} />, label: "WhatsApp" },
-                  { href: "tel:+905360684172", icon: <FaPhone size={11} />, label: "Telefon" },
+                  { href: "https://www.instagram.com/yuzmeatihoca", icon: <FaInstagram size={16} />, label: "Instagram" },
+                  { href: "https://wa.me/905360684172", icon: <FaWhatsapp size={16} />, label: "WhatsApp" },
+                  { href: "tel:+905360684172", icon: <FaPhone size={14} />, label: "Telefon" },
                 ].map((s) => (
                   <motion.a
                     key={s.label}
@@ -801,9 +857,9 @@ export default function Home() {
                     target={s.href.startsWith("http") ? "_blank" : undefined}
                     rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     aria-label={s.label}
-                    whileHover={{ scale: 1.12, y: -2 }}
-                    className="w-8 h-8 rounded-full flex items-center justify-center transition-all"
-                    style={{ background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.5)" }}
+                    whileHover={{ scale: 1.1, y: -1 }}
+                    className="w-10 h-10 rounded-xl flex items-center justify-center transition-all"
+                    style={{ background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.7)" }}
                   >
                     {s.icon}
                   </motion.a>
@@ -811,32 +867,68 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Nav + Contact */}
-            <div className="grid grid-cols-2 gap-10">
-              <div>
-                <p className="text-[10px] font-bold tracking-[0.2em] uppercase mb-4" style={{ color: "rgba(255,255,255,0.2)" }}>Sayfalar</p>
-                <ul className="flex flex-col gap-2.5">
-                  {navLinks.map((l) => (
-                    <li key={l.name}>
-                      <a href={l.href} className="text-sm transition-opacity hover:opacity-100" style={{ color: "rgba(255,255,255,0.4)" }}>{l.name}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="text-[10px] font-bold tracking-[0.2em] uppercase mb-4" style={{ color: "rgba(255,255,255,0.2)" }}>İletişim</p>
-                <ul className="flex flex-col gap-3">
-                  <li><a href="tel:+905360684172" className="text-sm transition-opacity hover:opacity-100" style={{ color: "rgba(255,255,255,0.4)" }}>0 536 068 41 72</a></li>
-                  <li><a href="https://wa.me/905360684172" target="_blank" rel="noopener noreferrer" className="text-sm transition-opacity hover:opacity-100" style={{ color: "rgba(255,255,255,0.4)" }}>WhatsApp</a></li>
-                  <li><a href="https://www.instagram.com/yuzmeatihoca" target="_blank" rel="noopener noreferrer" className="text-sm transition-opacity hover:opacity-100" style={{ color: "rgba(255,255,255,0.4)" }}>@yuzmeatihoca</a></li>
-                </ul>
-              </div>
+            {/* Sayfalar */}
+            <div>
+              <p className="text-[11px] font-bold tracking-[0.18em] uppercase mb-4" style={{ color: "rgba(255,255,255,0.35)" }}>Sayfalar</p>
+              <ul className="flex flex-col gap-3">
+                {navLinks.map((l) => (
+                  <li key={l.name}>
+                    <a href={l.href} className="text-sm font-medium transition-opacity hover:opacity-100" style={{ color: "rgba(255,255,255,0.6)" }}>
+                      {l.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Hizmetler */}
+            <div>
+              <p className="text-[11px] font-bold tracking-[0.18em] uppercase mb-4" style={{ color: "rgba(255,255,255,0.35)" }}>Hizmetler</p>
+              <ul className="flex flex-col gap-3">
+                {["Çocuklara yüzme", "Yetişkin dersleri", "İleri teknik", "Özel program"].map((t) => (
+                  <li key={t}>
+                    <a href="#hizmetler" className="text-sm font-medium transition-opacity hover:opacity-100" style={{ color: "rgba(255,255,255,0.6)" }}>{t}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* İletişim */}
+            <div>
+              <p className="text-[11px] font-bold tracking-[0.18em] uppercase mb-4" style={{ color: "rgba(255,255,255,0.35)" }}>İletişim</p>
+              <ul className="flex flex-col gap-3">
+                <li>
+                  <a href="tel:+905360684172" className="text-sm font-medium flex items-center gap-2 transition-opacity hover:opacity-100" style={{ color: "rgba(255,255,255,0.6)" }}>
+                    <FaPhone size={12} /> 0 536 068 41 72
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wa.me/905360684172" target="_blank" rel="noopener noreferrer" className="text-sm font-medium flex items-center gap-2 transition-opacity hover:opacity-100" style={{ color: "rgba(255,255,255,0.6)" }}>
+                    <FaWhatsapp size={13} /> WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.instagram.com/yuzmeatihoca" target="_blank" rel="noopener noreferrer" className="text-sm font-medium flex items-center gap-2 transition-opacity hover:opacity-100" style={{ color: "rgba(255,255,255,0.6)" }}>
+                    <FaInstagram size={13} /> @yuzmeatihoca
+                  </a>
+                </li>
+                <li className="pt-1">
+                  <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.35)" }}>
+                    Beykoz · Kavacık<br />Üsküdar · Ümraniye
+                  </p>
+                </li>
+              </ul>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-2 pt-6 border-t" style={{ borderColor: "rgba(255,255,255,0.05)" }}>
-            <p className="text-[11px]" style={{ color: "rgba(255,255,255,0.2)" }}>© {new Date().getFullYear()} Atilla Kartal</p>
-            <p className="text-[11px]" style={{ color: "rgba(255,255,255,0.2)" }}>birebiryuzmedersi.com</p>
+          {/* Bottom bar */}
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-8 border-t" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
+            <p className="text-xs" style={{ color: "rgba(255,255,255,0.3)" }}>
+              © {new Date().getFullYear()} Atilla Kartal — Tüm hakları saklıdır.
+            </p>
+            <a href="https://birebiryuzmedersi.com" className="text-xs transition-opacity hover:opacity-70" style={{ color: "rgba(255,255,255,0.3)" }}>
+              birebiryuzmedersi.com
+            </a>
           </div>
         </div>
       </footer>
