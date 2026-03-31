@@ -48,8 +48,8 @@ export default function Home() {
   }, []);
 
   const navLinks = [
+    { name: "Hizmetler", href: "#hizmetler" },
     { name: "Hakkımda", href: "#hakkimda" },
-    { name: "Yaklaşımım", href: "#yaklasim" },
     { name: "Sertifikalar", href: "#sertifikalar" },
     { name: "Videolar", href: "#videolar" },
     { name: "Hizmet Bölgeleri", href: "#hizmet-bolgeleri" },
@@ -222,8 +222,85 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Services / Ders Detayları Section */}
+        <section id="hizmetler" className="py-24 md:py-32 bg-white">
+          <div className="container mx-auto px-6">
+            <SectionHeading subtitle="Hizmetler" title="Birebir Özel Yüzme Dersi" />
+            <div className="grid md:grid-cols-3 gap-8 mb-16">
+              {[
+                {
+                  audience: "Çocuklar",
+                  desc: "Su korkusunu aşmak, temel yüzme tekniklerini ve güvenli su davranışını öğrenmek isteyen çocuklar için kişiselleştirilmiş eğitim. Yaş ve gelişim düzeyine göre uyarlanan oyun tabanlı ders planları.",
+                  detail: "4–14 yaş arası"
+                },
+                {
+                  audience: "Yetişkinler",
+                  desc: "Sıfırdan öğrenmek ya da mevcut tekniğini geliştirmek isteyen yetişkinler için özel program. Grup ortamının verdiği utanç kaygısı olmadan, kendi hızınızda, rahat bir ortamda ilerliyorsunuz.",
+                  detail: "Her seviyeye uygun"
+                },
+                {
+                  audience: "İleri Seviye",
+                  desc: "Tekniğini mükemmelleştirmek, solunum döngüsünü ve vuruş verimini optimize etmek isteyen yüzücüler için analiz odaklı birebir antrenman seansları.",
+                  detail: "Teknik geliştirme"
+                }
+              ].map((item, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.5, delay: index * 0.15 }}
+                  whileHover={{ y: -6 }}
+                  className="bg-blue-50/50 border border-border/50 p-8 rounded-[2rem] flex flex-col gap-4 group hover:shadow-xl hover:border-primary/20 transition-all"
+                >
+                  <span className="text-xs font-semibold tracking-widest text-primary uppercase">{item.detail}</span>
+                  <h4 className="text-2xl font-serif text-foreground font-medium">{item.audience}</h4>
+                  <p className="text-foreground/70 leading-relaxed flex-grow">{item.desc}</p>
+                  <a
+                    href="https://wa.me/905360684172"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all"
+                  >
+                    Bilgi Al <span aria-hidden="true">→</span>
+                  </a>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Ders Akışı */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+              variants={staggerContainer}
+              className="bg-primary/5 border border-primary/10 rounded-[2rem] p-10 md:p-14 max-w-4xl mx-auto"
+            >
+              <motion.h3 variants={fadeInUp} className="text-2xl md:text-3xl font-serif text-foreground font-medium mb-10 text-center">
+                Tipik Bir Ders Nasıl İşliyor?
+              </motion.h3>
+              <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                {[
+                  { step: "1", title: "Değerlendirme", desc: "Seviyenizi ve hedeflerinizi birlikte belirleriz." },
+                  { step: "2", title: "Isınma", desc: "Su alışkanlığı ve güvenli giriş teknikleri." },
+                  { step: "3", title: "Teknik Çalışması", desc: "Hedefe özel egzersizler ve birebir geri bildirim." },
+                  { step: "4", title: "Değerlendirme", desc: "İlerleme takibi ve bir sonraki ders planı." }
+                ].map((s, i) => (
+                  <motion.div key={i} variants={fadeInUp} className="flex flex-col items-center gap-3">
+                    <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-serif font-bold text-lg shadow-md">
+                      {s.step}
+                    </div>
+                    <h5 className="font-semibold text-foreground">{s.title}</h5>
+                    <p className="text-sm text-foreground/60 leading-relaxed">{s.desc}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
         {/* About Section */}
-        <section id="hakkimda" className="py-24 md:py-32 bg-white relative">
+        <section id="hakkimda" className="py-24 md:py-32 bg-blue-50/30 relative">
           <div className="container mx-auto px-6">
             <div className="flex flex-col lg:flex-row-reverse items-center gap-16 lg:gap-24">
               <motion.div 
